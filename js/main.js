@@ -7,8 +7,9 @@ const root = document.documentElement;
 
 /* ---------- language: ?lang= wins, then the saved choice, then the browser ---------- */
 const urlLang = new URLSearchParams(location.search).get('lang');
+const savedLang = localStorage.getItem('lang');  // only trust the two known values
 const lang = ['en', 'fr'].includes(urlLang) ? urlLang
-  : localStorage.getItem('lang') || ((navigator.language || 'en').toLowerCase().startsWith('fr') ? 'fr' : 'en');
+  : ['en', 'fr'].includes(savedLang) ? savedLang : ((navigator.language || 'en').toLowerCase().startsWith('fr') ? 'fr' : 'en');
 if (lang === 'fr') {
   root.lang = 'fr';
   for (const el of $$('[data-i18n]')) { const v = FR[el.dataset.i18n]; if (v == null) console.warn('[i18n] missing', el.dataset.i18n); else el.innerHTML = v; }
