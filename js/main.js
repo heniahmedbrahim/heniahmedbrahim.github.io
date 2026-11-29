@@ -117,6 +117,7 @@ if (!motion) {
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.open = true; io.unobserve(e.target); } }), { rootMargin: '0px 0px -45% 0px' });
     rows.forEach(d => io.observe(d));
   }
+  if (G && window.ScrollTrigger && matchMedia('(prefers-reduced-motion: no-preference)').matches) phoneMotion();
 } else {
   root.classList.add('motion', 'hero-wait');
   setTimeout(() => root.classList.remove('hero-wait'), 5000); // safety net
@@ -157,6 +158,39 @@ async function run() {
 
   await pre;
   heroIn();
+}
+
+/* Phones and narrow windows: the desktop scenes pin and scroll sideways, which fights touch scrolling.
+   Here the page keeps native scroll and gets the same intro, the hero entrance, and fade-up reveals. */
+async function phoneMotion() {
+  G.registerPlugin(window.ScrollTrigger);
+  root.classList.add('m-motion', 'hero-wait');
+  setTimeout(() => root.classList.remove('hero-wait'), 5000); // safety net
+  const pre = preloader({ stop() {}, start() {} });
+  await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]);
+  await pre;
+  heroIn();
+  G.to('.hero-portrait', { yPercent: -6, scale: .94, ease: 'none',
+    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  const items = $$([
+    'main section:not(.hero) :is(.h1, .h2, .display:not(.echo-copy), .overline, .res-over, .by-centre)',
+    'main section:not(.hero) :is(p, li, .pill, .letter, .by-card, .acc details, .exp-panel img)',
+  ].join(',')).filter(el => !el.closest('.hero, nav, .tabs, [aria-hidden="true"]') && el.offsetParent)
+    .filter((el, _, all) => !all.some(o => o !== el && o.contains(el))); // animate the outer block, not its children twice
+  G.set(items, { autoAlpha: 0, y: 26 });
+  window.ScrollTrigger.batch(items, { start: 'top 90%', once: true,
+    onEnter: b => {
+      // a jump (nav link, fast fling) enters dozens at once: show the ones already scrolled past
+      // instantly and keep the stagger for what's on screen under ~0.4 s, or the target waits seconds
+      const onScreen = b.filter(el => el.getBoundingClientRect().bottom > 0);
+      G.set(b.filter(el => !onScreen.includes(el)), { autoAlpha: 1, y: 0, overwrite: true });
+      G.to(onScreen, { autoAlpha: 1, y: 0, duration: .7, ease: 'power3.out', stagger: Math.min(.06, .4 / onScreen.length), overwrite: true });
+    } });
+  // skill rows open as you scroll and images load late, so the page grows: re-measure or the
+  // triggers near the bottom sit past the end of the page and never fire
+  let t; const remeasure = () => { clearTimeout(t); t = setTimeout(() => window.ScrollTrigger.refresh(), 150); };
+  $$('.acc details').forEach(d => d.addEventListener('toggle', remeasure));
+  addEventListener('load', remeasure);
 }
 
 function preloader(lenis) {

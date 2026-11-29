@@ -235,7 +235,7 @@ html.preload .preloader { display: grid; place-items: center; position: fixed; i
 .foot a:hover { color: #fff; }
 
 /* ---------- desktop scenes (JS adds .motion only for wide screens without reduced motion) ---------- */
-html.motion .hero-title .l1, html.motion .hero-title .l2 { display: block; }
+html.motion .hero-title .l1, html.motion .hero-title .l2, html.m-motion .hero-title .l1, html.m-motion .hero-title .l2 { display: block; }
 html.hero-wait .hero-title span, html.hero-wait .hero-portrait, html.hero-wait .hero-meta, html.hero-wait .site-head { opacity: 0; }
 .hero-dim { display: none; }
 html.motion .hero { z-index: 1; }
