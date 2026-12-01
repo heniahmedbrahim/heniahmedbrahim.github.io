@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Notes · Soleil du Sud</title>
+<link rel="icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#081426;--card:#0f2340;--line:#22406a;--ink:#eef3fa;--muted:#9fb0c4;--sun:#ffc21a;--blue:#6aa6f0;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;display:flex;flex-direction:column;-webkit-tap-highlight-color:transparent}
+header{position:sticky;top:0;z-index:2;background:var(--bg);padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 10px;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:10px}
+.brand{font:800 16px Archivo,sans-serif;font-stretch:115%;flex:1}
+.pill{font-size:13px;padding:5px 10px;border-radius:99px;background:var(--card);color:var(--muted);white-space:nowrap;display:flex;gap:6px;align-items:center}
+.pill i{width:8px;height:8px;border-radius:50%;background:#6b7a8c}
+.pill.on{color:var(--ink)}.pill.on i{background:#3ddc84}
+#timer{font-variant-numeric:tabular-nums;font-weight:600;background:var(--card);border:0;color:var(--ink);font-size:14px;padding:6px 10px;border-radius:99px;min-height:32px}
+.chips{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;padding-top:10px;scrollbar-width:none}
+.chips button{flex:none;scroll-snap-align:center;border:1px solid var(--line);background:transparent;color:var(--muted);font:600 14px "Instrument Sans",sans-serif;padding:8px 12px;border-radius:99px;min-height:40px}
+.chips button.on{background:var(--sun);color:#111;border-color:var(--sun)}
+.chips button.live{box-shadow:inset 0 -3px 0 #3ddc84}
+main{flex:1;padding:20px 16px 120px;max-width:720px;width:100%;margin:0 auto}
+.num{color:var(--sun);font:800 14px Archivo,sans-serif;font-stretch:110%}
+h1{font:850 clamp(28px,8vw,40px)/1.05 Archivo,sans-serif;font-stretch:115%;letter-spacing:-.02em;margin:6px 0 4px}
+.dur{color:var(--muted);font-size:14px;margin-bottom:18px}
+.note p{margin:0 0 14px;font-size:clamp(18px,4.8vw,21px);line-height:1.5}
+.note b{color:var(--sun);font-weight:700}
+.keys{margin-top:18px;padding:14px 16px;background:var(--card);border-radius:14px;font-size:15px;color:var(--muted)}
+.keys strong{color:var(--ink)}
+footer{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;padding:12px 16px calc(env(safe-area-inset-bottom,0px) + 12px);background:linear-gradient(transparent,var(--bg) 30%)}
+footer button{min-height:56px;border-radius:16px;border:0;font:700 17px "Instrument Sans",sans-serif;background:var(--card);color:var(--ink)}
+footer button.next{background:var(--sun);color:#111}
+footer button:disabled{opacity:.35}
+#follow{min-height:44px;padding:0 12px;font-size:13px;font-weight:600;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:12px}
+#follow.on{color:var(--ink);border-color:#3ddc84}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 16px}
+.tools button{min-height:40px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px "Instrument Sans",sans-serif}
+.tools button.on{background:var(--sun);color:#111;border-color:var(--sun)}
+.tools small{align-self:center;color:var(--muted);font-size:13px}
+[contenteditable=true]{outline:2px dashed var(--blue);outline-offset:6px;border-radius:6px;caret-color:var(--sun)}
+[contenteditable=true]:focus{outline-color:var(--sun)}
+.anim{animation:in .35s cubic-bezier(.16,1,.3,1)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.anim{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><span class="brand">Notes du présentateur</span><span class="pill" id="st"><i></i><span>Hors ligne</span></span><button id="timer" type="button" aria-label="Chronomètre, toucher pour démarrer ou remettre à zéro">0:00</button></div>
+  <div class="chips" id="chips" role="tablist"></div>
+</header>
+<main><div id="view"></div></main>
+<footer><button type="button" id="prev">← Préc.</button><button type="button" id="follow" class="on" aria-pressed="true">Suivre l'écran</button><button type="button" id="next" class="next">Suiv. →</button></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
+<script>
+{
+// Pitch for each slide (French, about 1 minute each, 10-11 min in total)
+const S=[
+ {t:"Soleil du Sud, capitaux du Nord ?",d:"40 s",k:"Présenter le groupe · poser la question · annoncer le cas Kairouan",p:[
+  "Bonjour à toutes et à tous. Nous sommes Ines, Firas, Nermine, Ahmed et Eya.",
+  "Notre sujet : <b>à quelles conditions les énergies renouvelables attirent-elles l'investissement étranger dans les pays du Sud ?</b>",
+  "Notre titre résume le paradoxe : le soleil est au Sud, mais le capital, lui, vient surtout du Nord. Nous partons d'un cas réel, Kairouan, pour arriver à une réponse."]},
+ {t:"16 déc. 2025 : Kairouan s'allume",d:"1 min",k:"120 MWc · 86 M$ · 222 GWh/an · AMEA Power · 6 ans",p:[
+  "Le 16 décembre 2025, la plus grande centrale solaire de Tunisie s'allume à Kairouan : <b>120 mégawatts-crête, 86 millions de dollars, 222 gigawattheures par an</b>, l'équivalent d'environ 43 000 foyers.",
+  "Ce n'est pas l'État qui l'a financée : c'est un investisseur étranger, l'émirati <b>AMEA Power</b>.",
+  "Et il a fallu six ans entre l'appel d'offres de 2019 et le premier kilowattheure. D'où notre fil rouge : <b>le soleil est gratuit, le capital, non.</b> Qu'a-t-il fallu pour que l'argent vienne ?"]},
+ {t:"Le paradoxe du soleil du Sud",d:"1 min",k:"≈ 2 % vers l'Afrique (IRENA) · capital 2× plus cher (AIE) · Tunisie ≈ 9 % → 35 %",p:[
+  "En vingt ans, l'Afrique n'a reçu qu'<b>environ 2 %</b> des investissements mondiaux dans les renouvelables, selon l'IRENA. Une seule case sur cent, alors qu'elle a parmi les meilleurs gisements solaires.",
+  "Pour un même parc solaire, le capital coûte <b>plus de deux fois plus cher</b> dans un pays émergent que dans un pays avancé, selon l'AIE.",
+  "Et la Tunisie ? Les renouvelables font environ <b>9 %</b> de l'électricité en 2025, pour un objectif de 35 % en 2030. Et l'indépendance énergétique recule : de 41 % en 2024 à 35 % en 2025."]},
+ {t:"Notre question",d:"20 s",k:"Annoncer le plan : risque, garanties, débouché",p:[
+  "D'où notre question : <b>à quelles conditions un investisseur étranger accepte-t-il de financer le soleil tunisien ?</b>",
+  "Nous répondons en trois idées : <b>le risque</b>, <b>les garanties</b>, et <b>le débouché</b>."]},
+ {t:"Pourquoi l'argent hésite",d:"1 min",k:"Risques pays (cours IDE) · risques solaires (STEG, réseau, 20-25 ans) · 2×",p:[
+  "Idée 1 : le risque. D'abord les <b>risques pays</b>, vus en cours : le dinar peut se déprécier, les règles changent, l'instabilité politique, les lenteurs administratives. C'est l'« environnement international incontrôlable » du chapitre IDE et multinationales.",
+  "Ensuite les <b>risques propres au solaire</b> : un seul acheteur, la STEG, financièrement fragile ; un réseau à renforcer ; et surtout, tout l'argent est investi au départ pour être remboursé sur 20 à 25 ans.",
+  "Résultat : <b>le capital coûte deux fois plus cher au Sud.</b>"]},
+ {t:"Kairouan : le montage qui rassure",d:"1 min 15",k:"Frise 2019 → 2025 · PPA 97,92 DT/MWh · IFC 26 M$ · BAD ≈ 25 M$ · MIGA 23,5 M$",p:[
+  "Idée 2 : les garanties. La frise : attribution en 2019, contrat d'achat en 2021, financement en 2023, chantier en 2024, mise en service fin 2025.",
+  "Deux éléments ont tout changé. D'abord <b>un acheteur garanti</b> : un contrat d'achat de long terme, un PPA, avec la STEG à 97,92 dinars le mégawattheure. Le revenu est connu avant le premier panneau.",
+  "Ensuite <b>un risque partagé</b> : des prêts de l'IFC, 26 millions de dollars, et de la BAD, environ 25 millions, en partie concessionnels, plus une garantie MIGA de 23,5 millions contre l'inconvertibilité et les troubles politiques."]},
+ {t:"ELMED : un câble vers l'UE",d:"1 min",k:"600 MW · ≈ 200 km · ≈ 1,014 Md€ · 2030-31 · UE 307,6 M€ · BM 268,4 M$",p:[
+  "Idée 3 : le débouché. ELMED, c'est un câble sous-marin d'environ <b>200 kilomètres</b> entre le cap Bon et la Sicile : <b>600 mégawatts</b> en courant continu, environ un milliard d'euros, mise en service prévue en 2030-2031.",
+  "Qui paie ? <b>Surtout le public</b> : 307,6 millions d'euros de subvention européenne, 268,4 millions de dollars de la Banque mondiale, 45 millions d'euros de la BERD, plus la BEI et la KfW. Le projet est porté par la STEG et l'italien Terna.",
+  "Pour un investisseur privé, ce câble ouvre <b>un deuxième client : le marché européen.</b>"]},
+ {t:"Ce qui reste en Tunisie",d:"1 min",k:"Gains : gaz importé ↓, 65 % des revenus carbone · Limites : panneaux importés, bénéfices rapatriés, ~30 voix contre",p:[
+  "Mais qu'est-ce qui reste en Tunisie ? Côté <b>gains</b> : moins de gaz importé, une électricité moins chère à produire. Kairouan seul doit produire 222 gigawattheures par an, environ 43 000 foyers. Et dans les concessions votées en 2026, <b>65 %</b> des revenus carbone reviennent à la Tunisie.",
+  "Côté <b>limites</b> : les panneaux sont importés, il y a peu d'emplois après le chantier, et les bénéfices sont rapatriés. Ce sont les impacts des firmes multinationales vus en cours.",
+  "D'ailleurs, les 5 concessions d'avril 2026 ont été votées avec une trentaine de voix contre."]},
+ {t:"35 % en 2030 ? Le grand écart",d:"1 min",k:"≈ 3-4 % (2021) → ≈ 9 % (2025) → 16 % → 35 % · objectif 2025 de 24 % manqué · ≈ 3 900 MW",p:[
+  "Le chiffre clé : <b>35 % en 2030.</b> Ce graphique montre une vraie progression : la part des renouvelables a presque triplé en quatre ans, grâce aux concessions privées.",
+  "Mais il cache deux choses. 2027 et 2030 sont des <b>objectifs</b>, pas des résultats. Et l'objectif de <b>24 % pour 2025 a déjà été manqué</b> : c'est la ligne rouge.",
+  "Il reste environ <b>3 900 mégawatts</b> à construire."]},
+ {t:"Oui, mais à 3 conditions",d:"1 min",k:"Acheteur solvable · risque partagé · réseau + débouché · fait / avis / contre-argument",p:[
+  "Notre réponse : <b>oui, mais à trois conditions</b>. Un acheteur solvable, un risque partagé, un réseau et un débouché.",
+  "Le fait : l'argent étranger arrive quand le risque est couvert, par le PPA, la MIGA, les prêts concessionnels, et qu'un débouché existe, comme ELMED.",
+  "Notre avis : <b>ce n'est pas le soleil qui attire l'investisseur, c'est la garantie.</b>",
+  "Mais l'argument contraire est sérieux : si le public porte presque tout le risque, l'IDE coûte cher à l'État, et la STEG reste fragile."]},
+ {t:"Merci ! À vous la parole",d:"30 s + débat",k:"Lire les 2 questions · laisser la salle répondre",p:[
+  "Merci de votre attention. Nous vous laissons deux questions pour le débat.",
+  "Un : <b>la Tunisie doit-elle exporter son électricité verte vers l'Europe avant de couvrir ses propres besoins ?</b>",
+  "Deux : <b>est-il juste que l'argent public, garanties et subventions, porte le risque à la place d'investisseurs privés étrangers ?</b> À vous la parole."]},
+];
+const short=["Couverture","Accroche","Paradoxe","Question","Risque","Garanties","ELMED","Retombées","Chiffre clé","Réponse","Merci"];
+const $=id=>document.getElementById(id);
+let cur=0,live=-1,follow=true,conn=null;
+$('chips').innerHTML=short.map((n,i)=>`<button type="button" role="tab" data-i="${i}">${i+1}. ${n}</button>`).join('');
+const show=(i,fromScreen)=>{
+  if(editing)save();
+  cur=Math.max(0,Math.min(S.length-1,i));const s=S[cur];
+  $('view').innerHTML=`<div class="anim"><div class="num">Diapo ${cur+1} / ${S.length}</div><h1>${s.t}</h1><div class="dur">Environ ${s.d}</div><div class="tools"><button type="button" id="edit" class="${editing?'on':''}">${editing?'✓ Terminer':'✎ Modifier le texte'}</button>${mine[cur]?'<button type="button" id="undo">Rétablir l\'original</button>':''}${editing?'<small>Enregistré sur ce téléphone</small>':''}</div><div class="note" id="note"${editing?' contenteditable="true"':''}>${noteHTML(cur)}</div><div class="keys"><strong>À ne pas oublier :</strong> <span id="keys"${editing?' contenteditable="true"':''}>${keysHTML(cur)}</span></div></div>`;
+  [...$('chips').children].forEach((b,k)=>{b.classList.toggle('on',k===cur);b.classList.toggle('live',k===live);b.setAttribute('aria-selected',k===cur)});
+  $('chips').children[cur].scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});
+  $('prev').disabled=cur===0;$('next').disabled=cur===S.length-1;
+  scrollTo(0,0);
+  if(!fromScreen&&conn&&conn.open)conn.send({go:cur});
+};
+// editable notes, kept on this phone (localStorage)
+let mine={};try{mine=JSON.parse(localStorage.getItem('eeiNotes')||'{}')||{}}catch(e){mine={}}
+let editing=false;
+const clean=html=>{const t=document.createElement('template');t.innerHTML=html;
+  const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===1){walk(c);if(!['P','B','STRONG','EM','I','BR','DIV'].includes(c.tagName)){c.replaceWith(...c.childNodes)}else{[...c.attributes].forEach(a=>c.removeAttribute(a.name));if(c.tagName==='DIV'){const p=document.createElement('p');p.append(...c.childNodes);c.replaceWith(p)}}}else if(c.nodeType!==3)c.remove()})};
+  walk(t.content);return t.innerHTML};
+const noteHTML=i=>mine[i]&&mine[i].p!=null?clean(mine[i].p):S[i].p.map(x=>`<p>${x}</p>`).join('');
+const keysHTML=i=>mine[i]&&mine[i].k!=null?clean(mine[i].k):S[i].k;
+const persist=()=>{try{localStorage.setItem('eeiNotes',JSON.stringify(mine))}catch(e){}};
+const save=()=>{const n=$('note'),k=$('keys');if(!n)return;mine[cur]={p:clean(n.innerHTML),k:clean(k.innerHTML)};persist()};
+let saveT=null;
+$('view').addEventListener('input',()=>{clearTimeout(saveT);saveT=setTimeout(save,400)});
+$('view').addEventListener('click',e=>{
+  if(e.target.id==='edit'){if(editing){save();editing=false}else editing=true;show(cur,true);if(editing)$('note').focus()}
+  if(e.target.id==='undo'){delete mine[cur];persist();editing=false;show(cur,true)}});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+$('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);
+$('follow').onclick=()=>{follow=!follow;$('follow').classList.toggle('on',follow);$('follow').setAttribute('aria-pressed',follow);if(follow&&live>=0)show(live,true)};
+// stopwatch: tap to start, tap again to reset
+let t0=0,tick=null;
+$('timer').onclick=()=>{if(tick){clearInterval(tick);tick=null;$('timer').textContent='0:00';return}t0=Date.now();tick=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('timer').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},500)};
+const status=(on,txt)=>{$('st').classList.toggle('on',on);$('st').lastChild.textContent=txt};
+show(0,true);
+
+// live link to the presentation screen (peer id in the URL hash)
+const id=location.hash.slice(1).replace(/[^\w-]/g,'');
+if(id&&window.Peer){
+  status(false,'Connexion…');
+  const connect=()=>{
+    const peer=new Peer();
+    peer.on('open',()=>{conn=peer.connect(id,{reliable:true});
+      conn.on('open',()=>status(true,"Relié à l'écran"));
+      conn.on('data',d=>{if(d&&typeof d.slide==='number'){live=d.slide;if(follow&&!editing)show(live,true);else[...$('chips').children].forEach((b,k)=>b.classList.toggle('live',k===live))}});
+      conn.on('close',()=>{status(false,'Écran déconnecté');setTimeout(()=>{peer.destroy();connect()},3000)})});
+    peer.on('error',()=>{status(false,'Écran introuvable');setTimeout(()=>{peer.destroy();connect()},4000)});
+  };
+  connect();
+}else status(false,id?'Hors ligne':'Notes seules');
+}
+</script>
+</body>
+</html>

@@ -201,6 +201,24 @@ footer img{height:40px;background:#fff;border-radius:8px;padding:4px 8px}
 @keyframes mSup{from{opacity:0;transform:translateY(12px)}}
 @keyframes mFade{from{opacity:0}}
 @keyframes mWipe{from{clip-path:inset(0 100% 0 0 round 18px)}to{clip-path:inset(0 0 0 0 round 18px)}}
+/* phone notes: QR button + panel */
+#qrb{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:max(16px,env(safe-area-inset-right,0px));z-index:12;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:opacity .2s,transform .15s}
+#qrb:hover{background:var(--wash)}
+#qrb:active{transform:scale(.95)}
+#qrb svg{width:22px;height:22px}
+#qrb .dot{position:absolute;top:-4px;right:-4px;width:12px;height:12px;border-radius:50%;background:#2fbf6c;border:2px solid var(--bg);display:none}
+#qrb.on .dot{display:block}
+.hrow{padding-right:56px}
+.present #qrb{opacity:.5}
+.present #qrb:hover,.present #qrb[aria-expanded=true]{opacity:1}
+#qrp{position:fixed;top:calc(env(safe-area-inset-top,0px) + 62px);right:max(16px,env(safe-area-inset-right,0px));z-index:12;width:min(300px,calc(100vw - 32px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.22);transform-origin:top right}
+#qrp:not([hidden]){animation:qrIn .2s cubic-bezier(.16,1,.3,1)}
+@keyframes qrIn{from{opacity:0;transform:scale(.96)}}
+#qrp .code{background:#fff;border-radius:12px;padding:12px;margin-top:12px}
+#qrp .code svg{display:block;width:100%;height:auto}
+#qrp p{font-size:14px;margin:10px 0 6px;color:var(--muted)}
+#qrp p.on{color:#2fbf6c;font-weight:600}
+#qrp a{font-size:13px;overflow-wrap:anywhere;color:var(--blue)}
 /* presentation mode: one slide per screen */
 html.present{scroll-snap-type:y mandatory;scroll-padding-top:0}
 .present header{position:fixed;inset:0 0 auto;height:0;padding:0;border:0;background:none;backdrop-filter:none}
@@ -221,6 +239,8 @@ html.present{scroll-snap-type:y mandatory;scroll-padding-top:0}
 <body>
 <header><div class="hrow"><a class="brand" href="#top">Soleil du Sud</a><nav id="nav"><a href="#accroche">Accroche</a><a href="#paradoxe">Paradoxe</a><a href="#risque">Risque</a><a href="#garanties">Garanties</a><a href="#elmed">ELMED</a><a href="#retombees">Retombées</a><a href="#chiffre">Chiffre clé</a><a href="#reponse">Réponse</a><a href="#parole">Débat</a></nav><button id="fs" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Plein écran</span></button></div><div id="course"><i></i><b></b></div></header>
 <div id="counter" aria-live="polite"></div>
+<button id="qrb" type="button" aria-label="Notes sur téléphone (QR code)" aria-expanded="false" aria-controls="qrp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v1M14 21h1M18 21h3v-3"/></svg><span class="dot"></span></button>
+<div id="qrp" hidden role="dialog" aria-label="Notes du présentateur sur téléphone"><strong>Vos notes sur le téléphone</strong><div class="code" id="qrcode"></div><p id="qrst">Scannez avec l'appareil photo : le pitch de chaque diapo s'affiche, et le téléphone peut changer de diapo.</p><a id="qrlink" target="_blank" rel="noopener"></a></div>
 
 <section class="band hero" id="top"><div class="wrap">
   <div class="meta"><img src="img/insat.png" alt="INSAT"><img src="img/ucar.png" alt="Université de Carthage"><span>Environnement économique international, sujet 7</span></div>
@@ -373,6 +393,8 @@ html.present{scroll-snap-type:y mandatory;scroll-padding-top:0}
 </div></section>
 <footer class="band" style="padding-block:28px"><div class="wrap"><div style="display:flex;gap:10px"><img src="img/insat.png" alt="INSAT"><img src="img/ucar.png" alt="Université de Carthage"></div><span>Ines Bouzguenda · Firas Arfaoui · Nermine Moumen · Ahmed Heni · Eya Marweni — enseignante : Anissa Tarchouna · 2026-2027</span></div></footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
 <script>
 {
 const NS='http://www.w3.org/2000/svg';
@@ -477,13 +499,38 @@ const fsb=document.getElementById('fs'),fsl=fsb.querySelector('span');
 fsb.addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await root.requestFullscreen()}catch(e){setPres(!isPres())}});
 document.addEventListener('fullscreenchange',()=>{fsl.textContent=document.fullscreenElement?'Quitter':'Plein écran';setPres(!!document.fullscreenElement)});
 let f11=false;addEventListener('resize',()=>{const now=!document.fullscreenElement&&innerHeight>=screen.height-1&&innerWidth>=screen.width-1;if(now!==f11){f11=now;setPres(now)}size();fit()});
-addEventListener('keydown',e=>{if(e.target.closest('input,textarea,button')||e.altKey||e.ctrlKey||e.metaKey)return;
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select,[contenteditable]')||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.target.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;
   if(e.key==='p'||e.key==='P'){setPres(!isPres());return}
   const pres=isPres(),nx=['ArrowDown','PageDown',' ','ArrowRight'],pv=['ArrowUp','PageUp','ArrowLeft'];
   const d=nx.includes(e.key)?1:pv.includes(e.key)?-1:0;
   if(!d){if(pres&&e.key==='Home'){e.preventDefault();go(0)}else if(pres&&e.key==='End'){e.preventDefault();go(stops.length-1)}return}
   if(!pres&&!['ArrowDown','ArrowUp'].includes(e.key))return;
   e.preventDefault();go(curIdx()+d)});
+// phone remote: QR opens notes.html#<peer id>; phone and screen stay in sync over WebRTC
+const qrb=document.getElementById('qrb'),qrp=document.getElementById('qrp'),qrst=document.getElementById('qrst');
+let pid='';try{pid=sessionStorage.getItem('eeiPeer')||''}catch(e){}
+if(!pid){pid='eei-soleil-'+Math.random().toString(36).slice(2,10);try{sessionStorage.setItem('eeiPeer',pid)}catch(e){}}
+const notesURL='https://heniahmedbrahim.github.io/eei-soleil/notes.html#'+pid;
+const ql=document.getElementById('qrlink');ql.href=notesURL;ql.textContent=notesURL.replace('https://','');
+try{const q=qrcode(0,'M');q.addData(notesURL);q.make();document.getElementById('qrcode').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){document.getElementById('qrcode').hidden=true}
+const openQR=on=>{qrp.hidden=!on;qrb.setAttribute('aria-expanded',on)};
+qrb.addEventListener('click',e=>{e.stopPropagation();openQR(qrp.hidden)});
+document.addEventListener('click',e=>{if(!qrp.hidden&&!qrp.contains(e.target))openQR(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')openQR(false)});
+let conns=[],lastSent=-1;
+const linked=()=>{const n=conns.length;qrb.classList.toggle('on',n>0);qrst.classList.toggle('on',n>0);
+  qrst.textContent=n?'Téléphone relié : il suit les diapos et peut les changer.':"Scannez avec l'appareil photo : le pitch de chaque diapo s'affiche, et le téléphone peut changer de diapo."};
+const host=()=>{if(!window.Peer)return;let peer;try{peer=new Peer(pid)}catch(e){return}
+  peer.on('connection',c=>{c.on('open',()=>{conns.push(c);linked();c.send({slide:curIdx()})});
+    c.on('data',d=>{if(d&&Number.isInteger(d.go))go(d.go)});
+    c.on('close',()=>{conns=conns.filter(x=>x!==c);linked()})});
+  peer.on('disconnected',()=>{try{peer.reconnect()}catch(e){}});
+  peer.on('error',()=>{});
+};
+host();
+addEventListener('scroll',()=>{const i=curIdx();if(i!==lastSent){lastSent=i;conns.forEach(c=>{if(c.open)c.send({slide:i})})}},{passive:true});
+
 }
 </script>
 
