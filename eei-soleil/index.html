@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Soleil du Sud, capitaux du Nord ? Projet EEI, sujet 7, INSAT 2026-2027.">
+<link rel="icon" href="../favicon.svg">
+<title>Soleil du Sud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a class talk turned into a scroll story, calm and confident
+   IDEA a day in Sidi Bou Said: whitewashed walls, blue doors, a hard southern sun; the sun crosses the sky as you scroll
+   PICTURE a living Mediterranean scene: capital tokens drift south across the sea onto rows of solar panels under a rising sun
+   COLOUR white wall, Sidi Bou Said blue, sun yellow, Tunisian red for risk; night is the deep blue of the bay
+   TYPE Archivo expanded 800 + Instrument Sans
+   LAYOUT laptop: title band across the top, scene full-bleed beneath, then one idea per band; phone: title, scene, then stacked bands */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1524);--ink:light-dark(#121821,#edf2f8);--muted:light-dark(#566170,#9fb0c4);--blue:light-dark(#1250a3,#6aa6f0);--deep:light-dark(#0d3b78,#0f2a4a);--wash:light-dark(#edf3fc,#112238);--line:light-dark(#d8e2ef,#22384f);--sun:#ffc21a;--sunInk:light-dark(#8a5a00,#ffd45c);--red:light-dark(#c8201a,#ff7a6e);--land:light-dark(#f4e6c8,#1c2a33);--sea:light-dark(#2f6fc0,#123f73);--sky1:light-dark(#fff1c4,#0a1524);--sky2:light-dark(#ffffff,#16304f);--panel:light-dark(#1b3f78,#2a5ea8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity;scroll-padding-top:var(--hh,58px)}
+section.band:not(.hero){min-height:calc(100svh - var(--hh,58px));display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start}
+section.band>.wrap{width:100%}
+.hero{scroll-snap-align:start}
+#fs{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px "Instrument Sans",sans-serif;padding:8px 14px;border-radius:99px;cursor:pointer;display:flex;gap:8px;align-items:center;min-height:40px}
+#fs:hover{background:var(--wash)}
+#fs svg{width:16px;height:16px}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:Archivo,system-ui,sans-serif;font-stretch:118%;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,5.6vw,76px);font-weight:850}
+h1 span{display:block;font-weight:500;font-stretch:100%}
+h2{font-size:clamp(32px,4.4vw,52px);font-weight:820}
+h2 span{display:block;font-weight:500;font-stretch:100%}
+h3{font-size:20px;font-weight:700;font-stretch:105%;margin-bottom:6px}
+p{margin:0 0 12px;max-width:66ch}
+.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:clamp(18px,1.8vw,22px);color:var(--muted);max-width:44ch}
+.src{font-size:13px;color:var(--muted);margin-top:28px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);align-items:start}
+.label{font-size:14px;font-weight:600;color:var(--blue);margin-bottom:10px}
+.num{font-weight:850;font-variant-numeric:tabular-nums;white-space:nowrap}
+.card{background:var(--wash);border-radius:18px;padding:24px}
+img.photo{display:block;width:100%;height:100%;object-fit:cover;border-radius:18px}
+/* header + sun course */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.hrow{display:flex;gap:20px;align-items:center;max-width:1240px;margin:0 auto}
+.brand{font:800 17px Archivo,sans-serif;font-stretch:115%;white-space:nowrap;color:var(--ink);text-decoration:none}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav a{color:var(--muted);text-decoration:none;font-size:14px;padding:8px 10px;border-radius:99px;white-space:nowrap}
+nav a:hover,nav a.on{color:var(--ink);background:var(--wash)}
+#course{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:transparent}
+#course i{position:absolute;left:0;top:0;height:2px;background:var(--sun);width:0}
+#course b{position:absolute;top:-6px;width:14px;height:14px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px color-mix(in srgb,var(--sun) 30%,transparent);transform:translateX(-7px)}
+/* hero */
+.hero{padding-bottom:28px}
+.hero .meta{display:flex;gap:16px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:14px;margin-bottom:28px}
+.hero .meta img{height:44px;width:auto;background:#fff;border-radius:10px;padding:4px 8px}
+.herogrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:end}
+.credits{font-size:14px;color:var(--muted)}
+.credits strong{color:var(--ink);font-weight:600}
+.scene{position:relative;height:max(300px,calc(100svh - var(--hh,58px) - var(--heroh,420px)));overflow:hidden}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{position:absolute;left:max(5vw,16px);bottom:18px;background:color-mix(in srgb,var(--bg) 90%,transparent);padding:8px 14px;border-radius:99px;font-size:14px}
+.rays{transform-origin:1000px 175px;animation:spin 60s linear infinite}
+.sunrise{animation:rise 2.4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{transform:translateY(180px)}}
+/* accroche */
+.acc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:stretch}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:28px 0}
+.stat{border-top:3px solid var(--sun);padding-top:12px}
+.stat .num{font-size:clamp(34px,4vw,52px)}
+.stat small{display:block;color:var(--muted);font-size:14px}
+.stat em{font-style:normal;font-size:.42em;font-weight:600;color:var(--sunInk);margin-left:4px}
+.pic{position:relative;min-height:380px}
+.stamp{position:absolute;left:18px;top:18px;background:var(--sun);color:#111;font:800 15px Archivo,sans-serif;padding:8px 14px;border-radius:99px}
+.quote{font:700 clamp(22px,2.4vw,28px)/1.2 Archivo,sans-serif;font-stretch:108%;color:var(--blue);margin:20px 0}
+/* paradoxe */
+.units{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px;max-width:520px;margin:12px 0}
+.units i{aspect-ratio:1;border-radius:3px;background:var(--line)}
+.units i.f{background:var(--sun)}
+.in .units i{animation:pop .5s both;animation-delay:calc(var(--k)*6ms)}
+@keyframes pop{from{transform:scale(.3);opacity:.2}}
+.big{font-size:clamp(44px,6vw,76px);color:var(--sunInk)}
+.bars{display:grid;gap:10px;margin-top:12px}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 3.2em;gap:12px;align-items:center;font-size:14px}
+.bar div{height:22px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar div i{display:block;height:100%;background:var(--blue);border-radius:6px;transform-origin:left}
+.bar div i.hot{background:var(--red)}
+.in .bar div i{animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}}
+.track{position:relative;height:40px;background:var(--line);border-radius:10px;margin:36px 0 8px}
+.track i{position:absolute;left:0;top:0;bottom:0;background:var(--sun);border-radius:10px;transform-origin:left}
+.in .track i{animation:grow 1.4s cubic-bezier(.2,.8,.2,1) both}
+.track b{position:absolute;top:-30px;bottom:-6px;border-left:2px dashed var(--blue)}
+.track b span{position:absolute;top:0;left:6px;font-size:13px;white-space:nowrap;color:var(--blue);font-weight:600}
+.track .v{position:absolute;left:10px;top:9px;font-weight:700;font-size:14px;color:#111}
+.ask{background:var(--deep);color:#fff}
+.ask p{color:#fff;font:750 clamp(24px,3.2vw,40px)/1.15 Archivo,sans-serif;font-stretch:108%;max-width:28ch;margin:0}
+.ask .label{color:var(--sun)}
+.askgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:32px;align-items:center}
+.askgrid img{border-radius:18px;height:220px;width:100%;object-fit:cover}
+/* risque */
+.risk{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
+.ico{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--wash);color:var(--blue)}
+.ico svg{width:28px;height:28px}
+.verdict{margin-top:28px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.verdict .num{font-size:clamp(56px,7vw,96px);color:var(--red)}
+/* timeline */
+.tl{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:40px 0 48px}
+.tl::before{content:"";position:absolute;left:10%;right:10%;top:43px;height:3px;background:var(--sun);transform-origin:left}
+.in .tl::before{animation:grow 1.6s cubic-bezier(.2,.8,.2,1) both}
+.step{text-align:center;position:relative}
+.step .num{font-size:18px}
+.step i{display:block;width:16px;height:16px;border-radius:50%;background:var(--blue);margin:14px auto;border:3px solid var(--bg);position:relative;z-index:1}
+.step:last-child i{width:28px;height:28px;margin:8px auto;background:var(--sun)}
+.step:last-child .num{color:var(--sunInk)}
+.in .step i{animation:pop .5s both;animation-delay:calc(var(--k)*300ms + 200ms)}
+.step small{color:var(--muted);font-size:14px}
+.deal{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0;background:var(--wash);border-radius:18px;overflow:hidden}
+.deal img{height:100%;width:100%;object-fit:cover;min-height:220px}
+.deal div{padding:24px}
+.deal .num{font-size:30px;color:var(--sunInk)}
+/* elmed */
+.fig{position:relative;min-height:340px;background:var(--wash);border-radius:18px;overflow:hidden}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig .tag{position:absolute;font-size:14px;font-weight:600;background:var(--bg);padding:5px 10px;border-radius:99px;white-space:nowrap}
+.cable{stroke-dasharray:10 14;animation:flow 1.2s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-24}}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:28px}
+.facts div{background:var(--deep);color:#fff;border-radius:14px;padding:16px 18px}
+.facts .num{font-size:clamp(24px,2.6vw,32px);color:var(--sun);display:block}
+.facts small{font-size:14px;opacity:.85}
+.pay{width:100%;border-collapse:collapse;font-size:15px}
+.pay td{padding:10px 0;border-bottom:1px solid var(--line)}
+.pay td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+.take{margin-top:20px;border-left:0;background:var(--sun);color:#111;border-radius:14px;padding:16px 20px;font-weight:600}
+/* retombées */
+.homes{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:6px;max-width:460px;margin:16px 0 8px;color:var(--blue)}
+.homes svg{width:100%;height:auto}
+.in .homes svg{animation:pop .4s both;animation-delay:calc(var(--k)*25ms)}
+.split{display:flex;height:56px;border-radius:12px;overflow:hidden;margin:16px 0 8px;font-weight:700}
+.split span{display:flex;align-items:center;padding:0 14px;white-space:nowrap;transform-origin:left}
+.split span:first-child{flex:65;background:var(--blue);color:#fff}
+.split span:last-child{flex:35;background:var(--line)}
+.in .split span{animation:grow 1.2s both}
+.gl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:36px}
+.gl .card h3{display:flex;gap:10px;align-items:center}
+.gl .card h3 i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:16px;color:#fff}
+/* chart */
+.chart{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,3vw,36px);height:340px;align-items:end;position:relative;border-bottom:2px solid var(--line);padding-top:30px}
+.col{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.col b{font:800 clamp(16px,2vw,22px) Archivo,sans-serif;margin-bottom:6px;white-space:nowrap}
+.col i{display:block;border-radius:8px 8px 0 0;background:var(--blue);transform-origin:bottom}
+.col.p i{background:repeating-linear-gradient(135deg,var(--sun) 0 8px,color-mix(in srgb,var(--sun) 55%,var(--bg)) 8px 16px)}
+.col.o i{background:var(--sun)}
+.in .col i{animation:up 1.3s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--k)*180ms)}
+@keyframes up{from{transform:scaleY(0)}}
+.xl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,3vw,36px);text-align:center;font-size:14px;color:var(--muted);padding-top:8px}
+.target{position:absolute;left:0;right:0;border-top:2px dashed var(--red)}
+.target span{position:absolute;right:0;top:-24px;font-size:13px;font-weight:600;color:var(--red);background:var(--bg);padding:0 4px}
+.mw{margin-top:24px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.mw .num{font-size:clamp(40px,5vw,64px);color:var(--sunInk)}
+/* réponse */
+.conds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:36px 0}
+.cond{border-radius:18px;overflow:hidden;background:var(--deep);color:#fff;transition:transform .3s}
+.cond:hover{transform:translateY(-6px)}
+.cond img{height:180px;width:100%;object-fit:cover;display:block;transition:transform .6s}
+.cond:hover img{transform:scale(1.06)}
+.cond div{padding:18px 20px}
+.cond h3{color:#fff}
+.cond small{opacity:.8;font-size:14px}
+.fac{display:grid;grid-template-columns:11em minmax(0,1fr);gap:8px 24px;align-items:baseline}
+.fac dt{font-weight:700;color:var(--blue)}
+.fac dd{margin:0 0 14px}
+.fac dd.mine{font:750 clamp(20px,2.2vw,26px)/1.2 Archivo,sans-serif;font-stretch:106%}
+/* night */
+.night{position:relative;background:#081426;color:#eef3fa;overflow:hidden}
+.night h2{font-size:clamp(44px,7vw,92px);color:#fff}
+.night h2 span{color:var(--sun)}
+.stars{position:absolute;inset:0;pointer-events:none}
+.stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:tw 3s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.15}}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px;position:relative}
+.qs div{border:1px solid #2c4568;border-radius:18px;padding:24px;background:#0d1e36}
+.qs .num{font-size:40px;color:var(--sun);display:block;margin-bottom:10px}
+.qs p{font-size:clamp(18px,1.8vw,21px);margin:0}
+footer{background:#081426;color:#9fb0c4;font-size:14px;border-top:1px solid #1b3150}
+footer .wrap{display:flex;gap:24px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+footer img{height:40px;background:#fff;border-radius:8px;padding:4px 8px}
+.reveal.in{animation:rv .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rv{from{opacity:.001;transform:translateY(28px)}}
+@media(max-width:860px){.herogrid,.acc,.grid2,.askgrid{grid-template-columns:minmax(0,1fr)}.pic{min-height:260px}.conds{grid-template-columns:minmax(0,1fr)}.cond img{height:150px}}
+@media(max-width:600px){.stats{grid-template-columns:minmax(0,1fr)}.facts,.gl,.qs{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:minmax(0,1fr);gap:4px;margin:24px 0}.tl::before{left:20px;right:auto;top:10px;bottom:10px;width:3px;height:auto;transform-origin:top}.step{text-align:left;display:grid;grid-template-columns:40px 6em minmax(0,1fr);align-items:center}.step i,.step:last-child i{margin:0 auto;grid-row:1}.step .num{grid-column:2}.deal{grid-template-columns:minmax(0,1fr)}.deal img{min-height:160px}.fac{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:7em minmax(0,1fr) 3em}.units{grid-template-columns:repeat(10,minmax(0,1fr))}.chart{height:260px}.hero .meta img{height:36px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<header><div class="hrow"><a class="brand" href="#top">Soleil du Sud</a><nav id="nav"><a href="#accroche">Accroche</a><a href="#paradoxe">Paradoxe</a><a href="#risque">Risque</a><a href="#garanties">Garanties</a><a href="#elmed">ELMED</a><a href="#retombees">Retombées</a><a href="#chiffre">Chiffre clé</a><a href="#reponse">Réponse</a><a href="#parole">Débat</a></nav><button id="fs" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Plein écran</span></button></div><div id="course"><i></i><b></b></div></header>
+
+<section class="band hero" id="top"><div class="wrap">
+  <div class="meta"><img src="img/insat.png" alt="INSAT"><img src="img/ucar.png" alt="Université de Carthage"><span>Environnement économique international, sujet 7</span></div>
+  <div class="herogrid">
+    <div><h1>Soleil du Sud,<span>capitaux du Nord ?</span></h1></div>
+    <div><p class="lead">À quelles conditions les énergies renouvelables attirent-elles l'investissement étranger dans les pays du Sud ?</p>
+      <p class="credits"><strong>Ines Bouzguenda, Firas Arfaoui, Nermine Moumen, Ahmed Heni, Eya Marweni</strong><br>Enseignante : Anissa Tarchouna · INSAT, Université de Carthage · 2026-2027</p></div>
+  </div>
+</div></section>
+<div class="scene" aria-label="Des capitaux traversent la Méditerranée vers des panneaux solaires sous le soleil du Sud"><svg id="scene" viewBox="0 0 1600 560" preserveAspectRatio="xMidYMid slice"></svg><span class="cap">Le capital traverse la mer, le soleil est déjà là</span></div>
+
+<section class="band" id="accroche"><div class="wrap acc">
+  <div class="reveal">
+    <div class="label">Accroche</div>
+    <h2>16 déc. 2025 :<span>Kairouan s'allume</span></h2>
+    <p class="quote">Le soleil est gratuit. Le capital, non.</p>
+    <div class="stats">
+      <div class="stat"><span class="num" data-n="120">120<em>MWc</em></span><small>puissance installée</small></div>
+      <div class="stat"><span class="num" data-n="86">86<em>M$</em></span><small>investis</small></div>
+      <div class="stat"><span class="num" data-n="222">222<em>GWh/an</em></span><small>≈ 43 000 foyers</small></div>
+    </div>
+    <p>La plus grande centrale solaire de Tunisie, financée et détenue par un investisseur étranger : l'émirati AMEA Power.</p>
+    <p>Attribuée en 2019, allumée fin 2025 : 6 ans de l'appel d'offres au premier kWh. <strong>Qu'a-t-il fallu pour que l'argent vienne ?</strong></p>
+    <p class="src">Sources : AMEA Power / BAD, 16-19 déc. 2025 ; IFC, 26 sept. 2023</p>
+  </div>
+  <div class="pic reveal"><img class="photo" src="img/field.jpg" alt="Centrale solaire sous un ciel bleu" style="position:absolute;inset:0"><span class="stamp">120 MWc · Kairouan</span></div>
+</div></section>
+
+<section class="band" id="paradoxe" style="background:var(--wash)"><div class="wrap">
+  <div class="label">Question et enjeu</div>
+  <h2>Le paradoxe<span>du soleil du Sud</span></h2>
+  <div class="grid2" style="margin-top:40px">
+    <div class="reveal"><h3>Beaucoup de soleil, peu de capitaux</h3>
+      <div class="num big">≈ 2 %</div>
+      <p>des investissements mondiaux dans les renouvelables sont allés à l'Afrique en 20 ans (IRENA, 2022). Chaque case vaut 1 %.</p>
+      <div class="units" id="units"></div>
+      <p style="margin-top:28px">Pour un parc solaire, le capital coûte plus de 2× plus cher dans les pays émergents que dans les pays avancés (AIE, 2024).</p>
+      <div class="bars"><div class="bar"><span>Pays avancés</span><div><i style="width:45%"></i></div><b>1×</b></div><div class="bar"><span>Pays émergents</span><div><i class="hot" style="width:100%"></i></div><b>2×+</b></div></div>
+    </div>
+    <div class="reveal"><h3>Et la Tunisie ?</h3>
+      <p>Renouvelables ≈ 9 % de l'électricité en 2025, objectif 35 % en 2030 (min. Énergie, avr. 2026).</p>
+      <div class="track"><i style="width:9%"></i><span class="v" style="left:calc(9% + 10px)">≈ 9 % en 2025</span><b style="left:35%"><span>objectif 2030 : 35 %</span></b></div>
+      <p style="margin-top:36px">Indépendance énergétique : 35 % en 2025, contre 41 % en 2024 (ONEM, fév. 2026).</p>
+      <div class="bars"><div class="bar"><span>2024</span><div><i style="width:41%"></i></div><b>41 %</b></div><div class="bar"><span>2025</span><div><i class="hot" style="width:35%"></i></div><b>35 %</b></div></div>
+    </div>
+  </div>
+</div></section>
+<section class="band ask"><div class="wrap askgrid">
+  <div class="reveal"><div class="label">Notre question</div><p>À quelles conditions un investisseur étranger accepte-t-il de financer le soleil tunisien ?</p></div>
+  <img class="reveal" src="img/rows.jpg" alt="Rangées de panneaux solaires dans l'herbe">
+</div></section>
+
+<section class="band" id="risque"><div class="wrap grid2">
+  <div class="reveal">
+    <div class="label">Idée 1 : le risque</div>
+    <h2>Pourquoi l'argent<span>hésite</span></h2>
+    <div style="margin-top:24px">
+      <div class="risk"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></span><div><h3>Risques pays (vus en cours)</h3><p>Change (dinar), règles qui changent, instabilité politique, lenteurs administratives : l'« environnement international incontrôlable » du chapitre IDE &amp; multinationales.</p></div></div>
+      <div class="risk"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><div><h3>Risques propres au solaire</h3><p>Un seul acheteur (la STEG, financièrement fragile), un réseau à renforcer, et tout l'investissement payé au départ pour être remboursé sur 20 à 25 ans.</p></div></div>
+    </div>
+    <div class="verdict"><span class="num">2×</span><p style="margin:0"><strong>Résultat : le capital coûte 2× plus cher au Sud</strong><br><span style="color:var(--muted)">AIE, 2024</span></p></div>
+  </div>
+  <div class="reveal" style="height:100%;min-height:420px"><img class="photo" src="img/bulb.jpg" alt="Ampoule suspendue sur fond vert"></div>
+</div></section>
+
+<section class="band" id="garanties" style="background:var(--wash)"><div class="wrap">
+  <div class="label">Idée 2 : les garanties</div>
+  <h2>Kairouan :<span>le montage qui rassure</span></h2>
+  <div class="tl" id="tl">
+    <div class="step" style="--k:0"><span class="num">2019</span><i></i><small>Attribution</small></div>
+    <div class="step" style="--k:1"><span class="num">2021</span><i></i><small>Contrat d'achat</small></div>
+    <div class="step" style="--k:2"><span class="num">2023</span><i></i><small>Financement</small></div>
+    <div class="step" style="--k:3"><span class="num">2024</span><i></i><small>Chantier</small></div>
+    <div class="step" style="--k:4"><span class="num">Déc. 2025</span><i></i><small>Mise en service</small></div>
+  </div>
+  <div class="grid2">
+    <div class="deal reveal"><img src="img/field.jpg" alt=""><div><h3>Un acheteur garanti</h3><p>Contrat d'achat (PPA) de long terme avec la STEG, à <strong>97,92 DT/MWh</strong>. Le revenu est connu avant le premier panneau.</p></div></div>
+    <div class="deal reveal"><img src="img/valley.jpg" alt=""><div><h3>Un risque partagé</h3><p>Prêts IFC (<strong>26 M$</strong>) et BAD (<strong>≈ 25 M$</strong>), en partie concessionnels, et garantie MIGA de <strong>23,5 M$</strong> contre l'inconvertibilité et les troubles politiques.</p></div></div>
+  </div>
+  <p class="src">Sources : IFC (26 sept. 2023) ; pv magazine (27 sept. 2023) ; MIGA (31 juil. 2024) ; BAD (19 déc. 2025)</p>
+</div></section>
+
+<section class="band" id="elmed"><div class="wrap">
+  <div class="label">Idée 3 : le débouché</div>
+  <h2>ELMED :<span>un câble vers l'UE</span></h2>
+  <div class="grid2" style="margin-top:36px">
+    <div class="fig reveal" style="min-height:420px"><svg id="cable" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice"></svg><span class="tag" style="right:6%;top:9%">Sicile, Italie</span><span class="tag" style="left:5%;bottom:9%">Cap Bon, Tunisie</span><span class="tag" style="left:40%;top:46%;background:var(--sun);color:#111">≈ 200 km sous la mer</span></div>
+    <div class="reveal">
+      <div class="facts"><div><span class="num">600 MW</span><small>courant continu</small></div><div><span class="num">≈ 200 km</span><small>sous la mer</small></div><div><span class="num">≈ 1,014 Md€</span><small>estimation 2026</small></div><div><span class="num">2030-31</span><small>mise en service</small></div></div>
+      <h3>Qui paie ? Surtout le public</h3>
+      <table class="pay"><tr><td>Subvention UE</td><td>307,6 M€</td></tr><tr><td>Banque mondiale</td><td>268,4 M$</td></tr><tr><td>BERD</td><td>45 M€</td></tr><tr><td>BEI · KfW</td><td>prêts</td></tr></table>
+      <p style="margin-top:12px;color:var(--muted);font-size:15px">Porté par la STEG et l'italien Terna.</p>
+      <div class="take">Pour l'investisseur privé, le câble ouvre un 2e client : le marché européen.</div>
+    </div>
+  </div>
+  <p class="src">Sources : Banque mondiale (22 juin 2023) ; CINEA/UE (5 déc. 2023) ; BERD (17 juin 2024) ; secrétaire d'État à la Transition énergétique, via Webdo (6 mars 2026)</p>
+</div></section>
+
+<section class="band" id="retombees" style="background:var(--wash)"><div class="wrap">
+  <div class="label">Retombées locales</div>
+  <h2>Ce qui reste<span>en Tunisie</span></h2>
+  <div class="grid2" style="margin-top:36px">
+    <div class="reveal"><div class="num big">222 GWh/an</div><p>production attendue de Kairouan, soit ≈ 43 000 foyers. Chaque maison en vaut 1 000.</p><div class="homes" id="homes"></div></div>
+    <div class="reveal"><div class="num big">65 / 35</div><p>partage des revenus carbone entre la Tunisie et les investisseurs (concessions 2026).</p><div class="split"><span>Tunisie 65 %</span><span>35 %</span></div></div>
+  </div>
+  <div class="gl">
+    <div class="card reveal" style="background:var(--bg)"><h3><i style="background:var(--blue)">✓</i>Les gains</h3><p>Moins de gaz importé, une électricité moins chère à produire. Dans les concessions votées en 2026, les revenus carbone vont à 65 % à la Tunisie.</p></div>
+    <div class="card reveal" style="background:var(--bg)"><h3><i style="background:var(--red)">✕</i>Les limites</h3><p>Panneaux importés, peu d'emplois après le chantier, bénéfices rapatriés (cours : impacts des FMN). Les 5 concessions d'avril 2026 ont été votées avec une trentaine de voix contre.</p></div>
+  </div>
+  <p class="src">Sources : AMEA Power (17 déc. 2025) ; Webmanagercenter (30 avr. 2026) ; La Presse/TAP (28 avr. 2026)</p>
+</div></section>
+
+<section class="band" id="chiffre"><div class="wrap grid2" style="align-items:end">
+  <div class="reveal">
+    <div class="label">Le chiffre clé</div>
+    <h2>35 % en 2030 ?<span>Le grand écart</span></h2>
+    <p style="margin-top:24px"><strong>Il montre :</strong> la part a presque triplé en 4 ans grâce aux concessions privées.</p>
+    <p><strong>Il cache :</strong> 2027 et 2030 sont des objectifs, pas des résultats ; l'objectif de 24 % pour 2025 a déjà été manqué.</p>
+    <div class="mw"><span class="num">≈ 3 900 MW</span><span>encore à construire</span></div>
+  </div>
+  <div class="reveal" id="chartbox">
+    <h3>Part des renouvelables dans la production d'électricité en Tunisie</h3>
+    <div class="chart" id="chart"></div><div class="xl" id="xl"></div>
+    <p style="font-size:14px;color:var(--muted);margin-top:10px">Plein : réel. Hachuré : prévu. Jaune : objectif.</p>
+  </div>
+</div><div class="wrap"><p class="src">Sources : ministère de l'Énergie, via La Presse/TAP (21 et 28 avr. 2026) ; objectif 2025 : ANME, via Webmanagercenter (20 janv. 2023)</p></div></section>
+
+<section class="band" id="reponse" style="background:var(--wash)"><div class="wrap">
+  <div class="label">Notre réponse</div>
+  <h2>Oui, mais à 3 conditions<span>le soleil ne suffit pas</span></h2>
+  <div class="conds">
+    <div class="cond reveal"><img src="img/field.jpg" alt=""><div><h3>Un acheteur solvable</h3><small>PPA de long terme avec la STEG</small></div></div>
+    <div class="cond reveal"><img src="img/valley.jpg" alt=""><div><h3>Un risque partagé</h3><small>MIGA, prêts concessionnels</small></div></div>
+    <div class="cond reveal"><img src="img/plug.jpg" alt=""><div><h3>Un réseau + un débouché</h3><small>ELMED vers l'Europe</small></div></div>
+  </div>
+  <dl class="fac reveal">
+    <dt>Fait</dt><dd>L'argent étranger arrive quand le risque est couvert (PPA, MIGA, prêts concessionnels) et qu'un débouché existe (ELMED).</dd>
+    <dt>Notre avis</dt><dd class="mine">Ce n'est pas le soleil qui attire l'investisseur, c'est la garantie.</dd>
+    <dt>Argument contraire</dt><dd>Si le public porte presque tout le risque, l'IDE coûte cher à l'État et la STEG reste fragile.</dd>
+  </dl>
+</div></section>
+
+<section class="band night" id="parole"><div class="stars" id="stars"></div><div class="wrap" style="position:relative">
+  <h2>Merci !<span>À vous la parole</span></h2>
+  <div class="qs">
+    <div class="reveal"><span class="num">1</span><p>La Tunisie doit-elle exporter son électricité verte vers l'Europe avant de couvrir ses propres besoins ?</p></div>
+    <div class="reveal"><span class="num">2</span><p>Est-il juste que l'argent public (garanties, subventions) porte le risque à la place d'investisseurs privés étrangers ?</p></div>
+  </div>
+  <p class="src" style="color:#9fb0c4;max-width:none">Sources principales : AIE (2024) · IRENA (2022) · Banque mondiale (2023) · IFC (2023) · MIGA (2024) · BERD (2024) · ONEM (2026) · La Presse/TAP (2026) · Cours EEI, chap. IDE &amp; multinationales</p>
+</div></section>
+<footer class="band" style="padding-block:28px"><div class="wrap"><div style="display:flex;gap:10px"><img src="img/insat.png" alt="INSAT"><img src="img/ucar.png" alt="Université de Carthage"></div><span>Ines Bouzguenda · Firas Arfaoui · Nermine Moumen · Ahmed Heni · Eya Marweni — enseignante : Anissa Tarchouna · 2026-2027</span></div></footer>
+
+<script>
+{
+const NS='http://www.w3.org/2000/svg';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+
+// hero scene
+const sc=document.getElementById('scene');
+let rows='';
+for(let r=0;r<5;r++){
+  const y=350+r*r*7+r*30,h=13+r*7,w=80+r*30,gap=12+r*5,sk=16+r*9;
+  for(let x=-120+(r%2)*w/2;x<1700;x+=w+gap){
+    rows+=`<polygon points="${x},${y} ${x+w},${y} ${x+w+sk},${y+h} ${x+sk},${y+h}" fill="var(--panel)"/><line x1="${x+w/2}" y1="${y}" x2="${x+w/2+sk}" y2="${y+h}" stroke="#9cc3ff" stroke-opacity=".5"/><line x1="${x+sk/2}" y1="${y+h/2}" x2="${x+w+sk/2}" y2="${y+h/2}" stroke="#9cc3ff" stroke-opacity=".4"/><rect x="${x+sk/2+w/2-2}" y="${y+h}" width="4" height="${6+r*3}" fill="var(--muted)" opacity=".5"/><line x1="${x}" y1="${y}" x2="${x+w}" y2="${y}" stroke="#9cc3ff" stroke-width="${1+r*.4}"/>`;
+  }
+}
+let glints='';for(let i=0;i<38;i++){const x=rnd()*1600,y=232+rnd()*90;glints+=`<line x1="${x}" y1="${y}" x2="${x+20+rnd()*40}" y2="${y}" stroke="#fff" stroke-opacity=".5" stroke-width="2"><animate attributeName="stroke-opacity" values=".1;.7;.1" dur="${3+rnd()*3}s" begin="${rnd()*3}s" repeatCount="indefinite"/></line>`}
+let rays='';for(let i=0;i<16;i++){const a=i*Math.PI/8;rays+=`<line x1="${1000+Math.cos(a)*105}" y1="${175+Math.sin(a)*105}" x2="${1000+Math.cos(a)*155}" y2="${175+Math.sin(a)*155}" stroke="var(--sun)" stroke-width="6" stroke-linecap="round"/>`}
+const cur=['€','$','€','$','€','$','€'];
+let coins='';cur.forEach((c,i)=>{const x0=260+i*170,x1=x0+120-rnd()*240,d=`M${x0},212 C${x0+60},270 ${x1-40},320 ${x1},430`;
+  coins+=`<g opacity="0"><circle r="17" fill="var(--sun)" stroke="#b07800" stroke-width="2"/><text text-anchor="middle" dy="6" font-size="17" font-weight="800" fill="#5b3c00" font-family="Archivo,sans-serif">${c}</text><animateMotion dur="6s" begin="${i*.85}s" repeatCount="indefinite" path="${d}"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.8;1" dur="6s" begin="${i*.85}s" repeatCount="indefinite"/></g>`});
+sc.innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sea)"/><stop offset="1" style="stop-color:var(--blue)"/></linearGradient></defs>
+<rect width="1600" height="560" fill="url(#sky)"/>
+<g class="sunrise"><g class="rays">${rays}</g><circle cx="1000" cy="175" r="92" fill="var(--sun)"/></g>
+<path d="M0,212 C200,184 360,204 560,190 C760,176 960,200 1160,186 C1320,176 1480,192 1600,184 L1600,228 L0,228Z" fill="var(--blue)" opacity=".35"/>
+<rect y="224" width="1600" height="110" fill="url(#sea)"/>${glints}
+<path d="M0,334 C300,320 600,340 900,328 C1150,320 1400,336 1600,326 L1600,560 L0,560Z" fill="var(--land)"/>
+${rows}${reduce?'':coins}`;
+
+// unit grid 100 squares, 2 filled
+document.getElementById('units').innerHTML=Array.from({length:100},(_,k)=>`<i style="--k:${k}" class="${k<2?'f':''}"></i>`).join('');
+// homes 43
+const house='<svg viewBox="0 0 20 18"><path d="M10 1 1 9h3v8h12V9h3z" fill="currentColor"/></svg>';
+document.getElementById('homes').innerHTML=Array.from({length:43},(_,k)=>house.replace('<svg',`<svg style="--k:${k}"`)).join('');
+// chart
+const data=[['2021','réel',3.5,'≈ 3-4 %',''],['2025','réel',9,'≈ 9 %',''],['fin 2027','prévu',16,'16 %','p'],['2030','objectif',35,'35 %','o']];
+const MAX=40;
+document.getElementById('chart').innerHTML=data.map((d,k)=>`<div class="col ${d[4]}"><b>${d[3]}</b><i style="height:${d[2]/MAX*100}%;--k:${k}"></i></div>`).join('')+`<div class="target" style="bottom:${24/MAX*100}%;right:50%"><span style="right:auto;left:0">objectif 2025 : 24 %, manqué</span></div>`;
+document.getElementById('xl').innerHTML=data.map(d=>`<span>${d[0]}<br>${d[1]}</span>`).join('');
+// cable schematic
+const cb=document.getElementById('cable');
+cb.innerHTML=`<rect width="600" height="420" fill="url(#sea2)"/><defs><linearGradient id="sea2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--wash)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--sea) 30%,var(--wash))"/></linearGradient></defs>
+<path d="M330,0 L600,0 L600,140 C560,150 520,128 470,138 C420,150 380,120 350,96 C330,70 320,30 330,0Z" fill="var(--land)" stroke="var(--line)"/>
+<path d="M0,250 C40,240 70,262 110,300 C140,330 130,360 170,380 C200,396 230,420 230,420 L0,420Z" fill="var(--land)" stroke="var(--line)"/>
+<path id="cpath" d="M150,330 C230,280 330,220 440,120" fill="none" stroke="var(--blue)" stroke-width="4" opacity=".25"/>
+<path class="cable" d="M150,330 C230,280 330,220 440,120" fill="none" stroke="var(--blue)" stroke-width="4" stroke-linecap="round"/>
+<circle cx="150" cy="330" r="9" fill="var(--blue)"/><circle cx="440" cy="120" r="9" fill="var(--blue)"/>
+${reduce?'':`<circle r="7" fill="var(--sun)"><animateMotion dur="2.6s" repeatCount="indefinite" path="M150,330 C230,280 330,220 440,120"/></circle><circle r="7" fill="var(--sun)"><animateMotion dur="2.6s" begin="1.3s" repeatCount="indefinite" path="M150,330 C230,280 330,220 440,120"/></circle>`}`;
+// stars
+const st=document.getElementById('stars');st.innerHTML=Array.from({length:90},()=>`<i style="left:${rnd()*100}%;top:${rnd()*100}%;animation-delay:${rnd()*3}s;opacity:${.3+rnd()*.7}"></i>`).join('');
+
+// reveal + counters (content is fully visible without this)
+const fmt=n=>Math.round(n).toLocaleString('fr-FR');
+const count=el=>{const n=+el.dataset.n,unit=el.querySelector('em').outerHTML,t0=performance.now();
+  const tick=t=>{const p=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-p,3);el.innerHTML=fmt(n*e)+unit;if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');if(!reduce)el.querySelectorAll('[data-n]').forEach(count);io.unobserve(el)}),{threshold:.2});
+if(!reduce)document.querySelectorAll('.reveal,.tl,#chartbox').forEach(el=>io.observe(el));
+
+// sun course + active nav
+const bar=document.querySelector('#course i'),dot=document.querySelector('#course b');
+const links=[...document.querySelectorAll('#nav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const onScroll=()=>{const h=document.documentElement,p=h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight);
+  bar.style.width=p*100+'%';dot.style.left=p*100+'%';
+  let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<160)cur=i});
+  links.forEach((a,i)=>a.classList.toggle('on',i===cur))};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+// full-screen: every section fills the viewport; button toggles browser full screen
+const root=document.documentElement,hdr=document.querySelector('header'),hero=document.getElementById('top');
+const size=()=>{root.style.setProperty('--hh',hdr.offsetHeight+'px');root.style.setProperty('--heroh',hero.offsetHeight+'px')};
+const szo=new ResizeObserver(size);szo.observe(hdr);szo.observe(hero);size();
+const fsb=document.getElementById('fs'),fsl=fsb.querySelector('span');
+fsb.addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await root.requestFullscreen()}catch(e){fsl.textContent='Indisponible ici';setTimeout(()=>fsl.textContent='Plein écran',2000)}});
+document.addEventListener('fullscreenchange',()=>{fsl.textContent=document.fullscreenElement?'Quitter':'Plein écran'});
+// arrow keys step section by section, like slides
+const stops=[hero,...document.querySelectorAll('section.band:not(.hero)')];
+addEventListener('keydown',e=>{if(!['ArrowDown','ArrowUp'].includes(e.key)||e.target.closest('input,textarea'))return;e.preventDefault();
+  const y=scrollY+hdr.offsetHeight+4;let i=stops.findIndex(s=>s.offsetTop>y+2);if(i<0)i=stops.length;
+  const t=e.key==='ArrowDown'?stops[i]:stops[Math.max(0,i-2)];if(t)t.scrollIntoView({behavior:'smooth'})});
+}
+</script>
+
+</body>
+</html>
