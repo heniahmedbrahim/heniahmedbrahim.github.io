@@ -126,7 +126,7 @@ const show=(i,fromScreen)=>{
   if(editing){save();editing=false}
   cur=Math.max(0,Math.min(S.length-1,i));
   $('view').innerHTML=`<div class="anim"><div class="say" id="say">${sayHTML(cur)}</div></div>`;
-  $('pos').textContent=(cur+1)+' / '+S.length;$('who').textContent=S[cur].w+' · '+S[cur].d;
+  $('pos').textContent=(cur+1)+' / '+S.length;$('who').textContent=S[cur].d;
   $('edit').classList.remove('on');$('edit').setAttribute('aria-pressed','false');
   $('prev').disabled=cur===0;$('next').disabled=cur===S.length-1;
   scrollTo(0,0);
