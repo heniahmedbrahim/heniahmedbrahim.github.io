@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="OLÉA'CHAR : du grignon d'olive au sol vivant. Projet Design Thinking, Groupe X, INSAT 2026-2027.">
+<link rel="icon" href="../favicon.svg">
+<title>OLÉA'CHAR · Du grignon d'olive au sol vivant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* VOICE a class pitch told as one loop: the olive's waste goes back to feed the olive's soil
+   IDEA olive pomace becomes black biochar, biochar holds water and carbon in the soil
+   PICTURE a living cross-section: an olive grove above, a soil profile below where drops of water stop and stay around black grains
+   COLOUR paper cream like the report's figures, olive green, ochre, terracotta, slate blue for water, charcoal for biochar
+   TYPE Fraunces (warm, earthy serif) for titles + Instrument Sans for text
+   LAYOUT laptop: one idea per screen, figures on white paper cards; phone: stacked */
+:root{color-scheme:light;--bg:#f6f2e7;--paper:#fffdf8;--ink:#23281a;--muted:#646a57;--olive:#4b5e2a;--olive2:#a3b36b;--pale:#e4e9d2;--ochre:#c98a2e;--ochreInk:#94620f;--terra:#b5532f;--water:#3f6e8c;--char:#1d2016;--line:#ddd6c3;--soil1:#8b6a48;--soil2:#5b4330}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity;scroll-padding-top:var(--hh,58px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%}[hidden]{display:none!important}
+section.band:not(.hero){min-height:calc(100svh - var(--hh,58px));display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start}
+section.band>.wrap{width:100%}
+.hero{scroll-snap-align:start}
+h1,h2,h3,.num{font-family:Fraunces,Georgia,serif;letter-spacing:-.015em;line-height:1.04;margin:0}
+h1{font-size:clamp(48px,7vw,104px);font-weight:750;font-variation-settings:"opsz" 144}
+h1 span{display:block;font-size:.42em;font-weight:450;font-style:italic;color:var(--olive);margin-top:.25em;letter-spacing:0}
+h2{font-size:clamp(32px,4.3vw,56px);font-weight:700;font-variation-settings:"opsz" 120}
+h2 span{display:block;font-weight:420;font-style:italic;color:var(--olive)}
+h3{font-size:21px;font-weight:650;margin-bottom:6px}
+p{margin:0 0 12px;max-width:64ch}
+.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--paper)}
+.lead{font-size:clamp(18px,1.7vw,22px);color:var(--muted);max-width:44ch}
+.label{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:600;color:var(--olive);margin-bottom:12px}
+.label small{font-weight:500;color:var(--muted)}
+.label b{font:600 12px "Instrument Sans",sans-serif;background:var(--pale);color:var(--olive);padding:3px 9px;border-radius:99px}
+.src{font-size:13px;color:var(--muted);margin-top:24px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px);align-items:center}
+.g64{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.num{font-weight:750;font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+.fig{background:#fff;border-radius:18px;padding:14px;box-shadow:0 1px 0 var(--line),0 20px 40px -28px rgba(60,50,20,.35)}
+.fig img{display:block;width:100%;height:auto;border-radius:8px}
+.fig figcaption{font-size:13px;color:var(--muted);padding:8px 4px 0}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px}
+.alt .card{background:var(--bg)}
+.quote{font:500 italic clamp(22px,2.3vw,30px)/1.25 Fraunces,serif;color:var(--olive);margin:18px 0}
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.hrow{display:flex;gap:20px;align-items:center;max-width:1240px;margin:0 auto;padding-right:56px}
+.brand{font:750 19px Fraunces,serif;white-space:nowrap;color:var(--ink);text-decoration:none}
+.brand i{font-style:normal;color:var(--ochre)}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+nav a{color:var(--muted);text-decoration:none;font-size:14px;padding:8px 10px;border-radius:99px;white-space:nowrap}
+nav a:hover,nav a.on{color:var(--ink);background:var(--pale)}
+#fs{flex:none;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:600 14px "Instrument Sans",sans-serif;padding:8px 14px;border-radius:99px;cursor:pointer;display:flex;gap:8px;align-items:center;min-height:40px}
+#fs:hover{background:var(--pale)}
+#fs svg{width:16px;height:16px}
+#course{position:absolute;left:0;right:0;bottom:-1px;height:2px}
+#course i{position:absolute;left:0;top:0;height:2px;background:var(--olive);width:0}
+#course b{position:absolute;top:-6px;width:12px;height:14px;border-radius:50%;background:var(--olive);transform:translateX(-6px) rotate(-20deg)}
+/* hero */
+.hero{padding-bottom:24px}
+.hero .meta{display:flex;gap:14px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:14px;margin-bottom:24px}
+.hero .meta img{height:46px;width:auto;background:#fff;border-radius:10px;padding:4px 8px}
+.herogrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end}
+.credits{font-size:14px;color:var(--muted);margin:0}
+.credits strong{color:var(--ink);font-weight:600}
+.scene{position:relative;height:max(300px,calc(100svh - var(--hh,58px) - var(--heroh,420px)));overflow:hidden}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{position:absolute;left:max(5vw,16px);bottom:16px;background:color-mix(in srgb,var(--paper) 92%,transparent);padding:8px 14px;border-radius:99px;font-size:14px}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 6s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-1.4deg)}to{transform:rotate(1.4deg)}}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:flick .5s ease-in-out infinite alternate}
+@keyframes flick{to{transform:scaleY(1.18) scaleX(.9)}}
+.flow{stroke-dasharray:2 12;animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-14}}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0}
+.stat{border-top:3px solid var(--olive);padding-top:12px}
+.stat:nth-child(2){border-color:var(--ochre)}.stat:nth-child(3){border-color:var(--char)}
+.stat .num{font-size:clamp(34px,3.8vw,52px)}
+.stat em{font-style:normal;font-size:.42em;font-weight:600;color:var(--ochreInk);margin-left:4px}
+.stat small{display:block;color:var(--muted);font-size:14px;line-height:1.35;margin-top:4px}
+/* personas */
+.pers{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;align-items:start}
+.pers img{width:96px;height:96px;border-radius:50%;background:#fff}
+.pers .who{font-size:14px;color:var(--muted);margin-bottom:6px}
+.pers .q{font:500 italic 21px/1.3 Fraunces,serif;color:var(--olive);margin:10px 0 0}
+.pers.s .q{color:var(--ochreInk)}
+.ins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.ins div{border-left:3px solid var(--ochre);padding:4px 0 4px 14px;font-size:15.5px}
+.ins b{display:block;font:650 18px Fraunces,serif;margin-bottom:4px}
+/* problem */
+.pov{font:500 clamp(24px,2.8vw,38px)/1.25 Fraunces,serif;max-width:30ch;margin:22px 0 30px}
+.pov mark{background:linear-gradient(transparent 60%,color-mix(in srgb,var(--ochre) 40%,transparent) 60%);color:inherit;padding:0 2px}
+.hmw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.hmw div{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px}
+.hmw .num{font-size:15px;color:var(--olive);display:block;margin-bottom:6px;font-family:"Instrument Sans",sans-serif;font-weight:700}
+/* funnel */
+.funnel{display:grid;gap:10px;margin:22px 0}
+.fn{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:14px;align-items:center}
+.fn .num{font-size:40px;text-align:right}
+.fn div{height:46px;border-radius:12px;background:var(--olive2);display:flex;align-items:center;padding:0 14px;font-weight:600;font-size:15px;color:var(--ink);transform-origin:left;white-space:nowrap;overflow:hidden}
+.fn:nth-child(2) div{background:var(--olive);color:#fff}
+.fn:nth-child(3) div{background:var(--ochre);color:#1a1405}
+.in .fn div{animation:grow 1.1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d)*1ms + 250ms)}
+@keyframes grow{from{transform:scaleX(0)}}
+.ice{width:100%;border-collapse:collapse;font-size:15px}
+.ice th{text-align:left;font-size:13px;color:var(--muted);font-weight:600;padding:6px 0;border-bottom:1px solid var(--line)}
+.ice td{padding:9px 0;border-bottom:1px solid var(--line)}
+.ice td.n{font-weight:700;font-variant-numeric:tabular-nums}
+.tagk{font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--pale);color:var(--olive);white-space:nowrap}
+.tagk.x{background:#f3e1d9;color:var(--terra)}
+/* energy */
+.ebar{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;align-items:center;margin:12px 0}
+.ebar>span{font-size:14px;font-weight:600;color:var(--muted)}
+.etrack{display:flex;height:52px;border-radius:12px;overflow:hidden;background:var(--pale)}
+.etrack i{display:flex;align-items:center;padding:0 12px;font-style:normal;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;transform-origin:left;color:#fff}
+.in .etrack{animation:wipe 1.3s cubic-bezier(.65,0,.35,1) .3s both}
+.in .etrack.b{animation-delay:.6s}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.big{font-size:clamp(44px,5.4vw,72px);color:var(--olive)}
+/* benchmark */
+.bench{display:grid;gap:0}
+.bench div{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.bench b{font-weight:650}
+.bench span{color:var(--muted)}
+.usp{margin-top:22px;background:var(--olive);color:#fff;border-radius:16px;padding:18px 20px;font-weight:600}
+.usp b{color:#f3d9a4}
+/* value */
+.bigq{font:600 italic clamp(30px,4vw,54px)/1.12 Fraunces,serif;color:var(--olive);max-width:22ch;margin:16px 0 24px}
+.fit{display:grid;gap:0}
+.fit div{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1.25fr);gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.fit div>span:first-child{color:var(--terra);font-weight:600}
+.fit svg{width:22px;height:22px;color:var(--olive)}
+/* finance */
+.chart{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,2vw,26px);height:300px;align-items:end;border-bottom:2px solid var(--line);padding-top:26px}
+.yr{display:flex;align-items:flex-end;justify-content:center;gap:5px;height:100%;position:relative}
+.yr i{display:block;width:42%;border-radius:7px 7px 0 0;transform-origin:bottom}
+.yr i.ca{background:var(--olive)}.yr i.ch{background:var(--ochre)}
+.yr b{position:absolute;top:-24px;left:0;right:0;text-align:center;font:700 13px "Instrument Sans",sans-serif;color:var(--olive)}
+.yr b.neg{color:var(--terra)}
+.in .yr i{animation:up 1.2s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d)*1ms + 250ms)}
+@keyframes up{from{transform:scaleY(0)}}
+.xl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,2vw,26px);text-align:center;font-size:14px;color:var(--muted);padding-top:8px}
+.key{display:flex;gap:18px;font-size:13.5px;color:var(--muted);margin-top:12px;flex-wrap:wrap}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0}
+.kpis div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpis .num{font-size:clamp(24px,2.4vw,32px);display:block;color:var(--olive)}
+.kpis small{font-size:13.5px;color:var(--muted)}
+/* radar */
+.radar{width:100%;max-width:520px;height:auto;display:block;margin:0 auto;overflow:visible}
+.radar .shape{transform-origin:260px 250px;transform-box:view-box}
+.in .radar .shape{animation:bloom 1.4s cubic-bezier(.16,1,.3,1) .3s both}
+@keyframes bloom{from{transform:scale(0);opacity:0}}
+.radar text{font:600 13px "Instrument Sans",sans-serif;fill:var(--ink)}
+.radar text.v{font:700 15px Fraunces,serif;fill:var(--olive)}
+.radar text.low{fill:var(--terra)}
+.verdict{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:18px 0}
+.verdict .num{font-size:clamp(60px,7vw,100px);color:var(--olive)}
+.verdict .num small{font-size:.38em;color:var(--muted)}
+.pm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pm h3{font-size:17px;display:flex;gap:8px;align-items:center}
+.pm h3 i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;color:#fff;background:var(--olive)}
+.pm .card:last-child h3 i{background:var(--terra)}
+.pm p{font-size:15px;margin:0}
+/* carbon waterfall */
+.wf{display:grid;gap:7px;margin-top:14px}
+.wr{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:14px}
+.wr .t{position:relative;height:26px}
+.wr .t::before{content:"";position:absolute;left:60%;top:-4px;bottom:-4px;border-left:1px solid var(--muted);opacity:.5}
+.wr .t i{position:absolute;top:0;bottom:0;border-radius:5px}
+.wr .t i.p{left:60%;background:var(--terra);transform-origin:left}
+.wr .t i.m{right:40%;background:var(--olive);transform-origin:right}
+.wr b{text-align:right;font-variant-numeric:tabular-nums}
+.wr.tot{font-weight:700;border-top:1px solid var(--line);padding-top:7px}
+.wr.tot .t i.m{background:var(--char)}
+.wr.ref .t i.p{background:repeating-linear-gradient(135deg,var(--terra) 0 6px,#e8c3b4 6px 12px)}
+.in .wr .t i{animation:grow 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d)*1ms + 300ms)}
+.risk{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.risk .sc{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font:700 17px Fraunces,serif;color:#fff;background:var(--terra)}
+.risk .sc.m{background:var(--ochre)}
+.risk h3{font-size:17px;margin-bottom:2px}
+.risk p{font-size:14.5px;margin:0;color:var(--muted)}
+/* mvp */
+.mvp{display:flex;gap:clamp(14px,3vw,40px);flex-wrap:wrap;margin:22px 0 8px}
+.mvp div .num{font-size:clamp(48px,6vw,84px);color:var(--olive);display:block}
+.mvp div:nth-child(3) .num{color:var(--ochreInk)}
+.mvp small{font-size:14px;color:var(--muted)}
+.tl{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:34px 0 26px}
+.tl::before{content:"";position:absolute;left:10%;right:10%;top:44px;height:3px;background:var(--olive2);transform-origin:left}
+.in .tl::before{animation:grow 1.3s cubic-bezier(.2,.8,.2,1) .2s both}
+.step{text-align:center;padding:0 6px}
+.step .num{font-size:17px}
+.step i{display:block;width:16px;height:16px;border-radius:50%;background:var(--olive);margin:14px auto;border:3px solid var(--bg);position:relative;z-index:1}
+.step:last-child i{width:26px;height:26px;margin:9px auto;background:var(--ochre)}
+.in .step i{animation:pop .5s both;animation-delay:calc(var(--d)*1ms + 300ms)}
+@keyframes pop{from{transform:scale(.2);opacity:0}}
+.step small{display:block;color:var(--muted);font-size:13.5px;line-height:1.35}
+.ask{background:var(--char);color:#fff;border-radius:18px;padding:22px 24px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.ask p{margin:0;font:600 clamp(19px,1.9vw,24px)/1.3 Fraunces,serif;max-width:40ch}
+.ask span{color:#f3d9a4;font-weight:600;font-size:15px}
+/* closing */
+.night{position:relative;background:var(--char);color:#eef0e6;overflow:hidden}
+.night h2{font-size:clamp(48px,7vw,100px);color:#fff}
+.night h2 span{color:var(--ochre)}
+.grains{position:absolute;inset:0;pointer-events:none}
+.grains i{position:absolute;border-radius:40% 55% 45% 50%;background:#3a3f2c;animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateY(-26px) rotate(40deg)}}
+.team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 22px;margin-top:36px;position:relative}
+.team div{border-top:1px solid #3a4030;padding-top:10px;font-size:15px}
+.team b{display:block;color:#fff;font-weight:600}
+.team span{color:#a7ad98;font-size:13.5px}
+footer{background:var(--char);color:#a7ad98;font-size:14px;border-top:1px solid #33392a}
+footer .wrap{display:flex;gap:24px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+footer img{height:40px;background:#fff;border-radius:8px;padding:4px 8px}
+/* choreography: lead / support / carry / deco, played once per slide */
+.armed [data-m]{opacity:0}
+.play [data-m]{opacity:1}
+.play [data-m=lead]{animation:mLead .7s cubic-bezier(.16,1,.3,1) calc(var(--d,0)*1ms) backwards}
+.play [data-m=sup]{animation:mSup .6s cubic-bezier(.16,1,.3,1) calc(var(--d,0)*1ms) backwards}
+.play [data-m=deco]{animation:mFade .5s ease-out calc(var(--d,0)*1ms) backwards}
+.play [data-m=carry]{animation:mWipe 1s cubic-bezier(.65,0,.35,1) calc(var(--d,0)*1ms) backwards}
+@keyframes mLead{from{opacity:0;transform:translateY(22px)}}
+@keyframes mSup{from{opacity:0;transform:translateY(12px)}}
+@keyframes mFade{from{opacity:0}}
+@keyframes mWipe{from{clip-path:inset(0 100% 0 0 round 18px)}to{clip-path:inset(0 0 0 0 round 18px)}}
+/* phone notes: QR button + panel */
+#qrb{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:max(16px,env(safe-area-inset-right,0px));z-index:12;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:transform .15s}
+#qrb:hover{background:var(--pale)}
+#qrb:active{transform:scale(.95)}
+#qrb svg{width:22px;height:22px}
+#qrb .dot{position:absolute;top:-4px;right:-4px;width:12px;height:12px;border-radius:50%;background:#2fbf6c;border:2px solid var(--bg);display:none}
+#qrb.on .dot{display:block}
+.present #qrb,.present #qrp{display:none!important}
+#qrp{position:fixed;top:calc(env(safe-area-inset-top,0px) + 62px);right:max(16px,env(safe-area-inset-right,0px));z-index:12;width:min(300px,calc(100vw - 32px));background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 18px 50px rgba(40,30,10,.22);transform-origin:top right}
+#qrp:not([hidden]){animation:qrIn .2s cubic-bezier(.16,1,.3,1)}
+@keyframes qrIn{from{opacity:0;transform:scale(.96)}}
+#qrp .code{background:#fff;border-radius:12px;padding:12px;margin-top:12px}
+#qrp .code svg{display:block;width:100%;height:auto}
+#qrp p{font-size:14px;margin:10px 0 6px;color:var(--muted)}
+#qrp p.on{color:#1f9a55;font-weight:600}
+#qrp a{font-size:13px;overflow-wrap:anywhere;color:var(--water)}
+/* presentation mode: one slide per screen */
+html.present{scroll-snap-type:y mandatory;scroll-padding-top:0}
+.present header{position:fixed;inset:0 0 auto;height:0;padding:0;border:0;background:none;backdrop-filter:none}
+.present .hrow{display:none}
+.present #course{top:0;bottom:auto;z-index:11}
+.present section.band:not(.hero){height:100vh;height:100dvh;min-height:0;padding-block:5vh;overflow:hidden}
+.present .hero{padding-block:5vh 3vh}
+.present footer{display:none}
+#counter{position:fixed;right:16px;bottom:14px;z-index:11;font:600 13px "Instrument Sans",sans-serif;padding:6px 12px;border-radius:99px;background:color-mix(in srgb,var(--paper) 85%,transparent);color:var(--ink);display:none;font-variant-numeric:tabular-nums}
+.present #counter{display:block}
+@media(max-width:860px){.herogrid,.grid2,.g64{grid-template-columns:minmax(0,1fr)}.hmw,.ins{grid-template-columns:minmax(0,1fr)}.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.stats,.kpis,.pm{grid-template-columns:minmax(0,1fr)}.tl{grid-template-columns:minmax(0,1fr);gap:6px;margin:20px 0}.tl::before{left:20px;right:auto;top:10px;bottom:10px;width:3px;height:auto;transform-origin:top}.step{text-align:left;display:grid;grid-template-columns:40px 5.5em minmax(0,1fr);align-items:center;gap:6px}.step i,.step:last-child i{margin:0 auto;grid-row:1;grid-column:1}.step .num{grid-column:2}.bench div{grid-template-columns:minmax(0,1fr);gap:2px}.fit div{grid-template-columns:minmax(0,1fr)}.fit svg{display:none}.wr{grid-template-columns:6.8em minmax(0,1fr) 3em}.chart{height:220px}.pers{grid-template-columns:64px minmax(0,1fr)}.pers img{width:64px;height:64px}.hero .meta img{height:38px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="hrow"><a class="brand" href="#top">OLÉA<i>'</i>CHAR</a><nav id="nav"><a href="#contexte">Contexte</a><a href="#insights">Terrain</a><a href="#probleme">Problème</a><a href="#idees">Idées</a><a href="#prototype">Prototype</a><a href="#procede">Procédé</a><a href="#usp">Concurrence</a><a href="#valeur">Valeur</a><a href="#modele">Modèle</a><a href="#faisabilite">Faisabilité</a><a href="#impact">Impact</a><a href="#mvp">MVP</a></nav><button id="fs" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Plein écran</span></button></div><div id="course"><i></i><b></b></div></header>
+<div id="counter" aria-live="polite"></div>
+<button id="qrb" type="button" aria-label="Notes sur téléphone (QR code)" aria-expanded="false" aria-controls="qrp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v1M14 21h1M18 21h3v-3"/></svg><span class="dot"></span></button>
+<div id="qrp" hidden role="dialog" aria-label="Notes des orateurs sur téléphone"><strong>Vos notes sur le téléphone</strong><div class="code" id="qrcode"></div><p id="qrst">Scannez avec l'appareil photo : le texte de chaque diapo s'affiche, et le téléphone peut changer de diapo.</p><a id="qrlink" target="_blank" rel="noopener"></a></div>
+
+<section class="band hero" id="top"><div class="wrap">
+  <div class="meta"><img src="img/insat.webp" alt="INSAT"><img src="img/ucar.webp" alt="Université de Carthage"><span>Innovation, Design Thinking &amp; Création d'entreprise · Groupe X</span></div>
+  <div class="herogrid">
+    <div><h1>OLÉA'CHAR<span>Du grignon d'olive au sol vivant</span></h1></div>
+    <div><p class="lead">Les résidus de l'huilerie deviennent un amendement biochar-compost qui aide les agriculteurs tunisiens à garder l'eau dans leur sol.</p>
+      <p class="credits"><strong>Ines Bouzguenda, Zahra Omar, Syrine Athimni, Firas Arfaoui, Hedil Toujeni, Nermine Moumen, Oumaima Ben Saad, Rayhane Sahli, Siwar Labidi, Yassmine Ben Hammouda, Ahmed Heni</strong><br>Encadrante : Dr. Naouel Abdelmoula · INSAT, Université de Carthage · 2026-2027</p></div>
+  </div>
+</div></section>
+<div class="scene" aria-label="Des olives tombent dans un tas de grignons, un four les change en biochar noir, et dans le sol les grains noirs retiennent les gouttes d'eau"><svg id="scene" viewBox="0 0 1600 560" preserveAspectRatio="xMidYMid slice"></svg><span class="cap">L'olivier nourrit le sol de l'olivier</span></div>
+
+<section class="band" id="contexte"><div class="wrap grid2">
+  <div class="reveal">
+    <div class="label">Accroche &amp; contexte <b>Ines · 0:45</b></div>
+    <h2>600 000 t de grignons<span>un problème… et une ressource</span></h2>
+    <div class="stats">
+      <div class="stat"><span class="num" data-n="500">500<em>kt</em></span><small>d'huile d'olive en 2025/26, record national</small></div>
+      <div class="stat"><span class="num" data-n="600">600<em>kt</em></span><small>de grignons (« fitoura ») par an</small></div>
+      <div class="stat"><span class="num" data-n="146" data-pre="−">−146<em>kg</em></span><small>CO₂-éq par tonne traitée (ACV simplifiée)</small></div>
+    </div>
+    <p>Aujourd'hui, ces grignons et les margines sont brûlés, épandus sans contrôle ou stockés dans des bassins saturés.</p>
+    <p><strong>Notre idée : rendre ce résidu au sol</strong>, sous forme de TerraOléa, un amendement biochar-compost.</p>
+    <p class="src">Sources : Trésor public FR ; Reuters / Arab News (oct. 2025) ; AFP, Bioheat (mars 2025)</p>
+  </div>
+  <figure class="fig reveal" style="margin:0"><img src="img/loop.webp" alt="Boucle : oliveraies, huileries, OLÉA'CHAR, TerraOléa, agriculteurs, sol et climat" width="1156" height="594"><figcaption>La boucle visée : le résidu de l'olivier retourne nourrir le sol de l'olivier.</figcaption></figure>
+</div></section>
+
+<section class="band alt" id="insights"><div class="wrap">
+  <div class="label">Insights terrain <b>Zahra · 0:45</b></div>
+  <h2>Mohamed manque d'eau,<span>Samia manque de place</span></h2>
+  <div class="grid2" style="margin-top:30px;align-items:stretch">
+    <div class="card pers reveal"><img src="img/mohamed.webp" alt="" width="240" height="240"><div><h3>Mohamed, 48 ans · Sidi Bouzid</h3><div class="who">Agriculteur · 12 ha d'oliviers + 3 ha de maraîchage irrigué · client payeur</div><p style="margin:0;font-size:15px">Sa nappe baisse, les engrais sont chers ou en rupture, son sol compacté « boit mal ».</p><p class="q">« Montre-moi ma tomate en août, et je t'achète ton produit. »</p></div></div>
+    <div class="card pers s reveal"><img src="img/samia.webp" alt="" width="240" height="240"><div><h3>Samia, 41 ans · Sfax</h3><div class="who">Gérante d'huilerie 2 phases · ≈ 60 t d'olives/jour · partenaire-fournisseur</div><p style="margin:0;font-size:15px">Les grignons s'accumulent, les margines coûtent cher à gérer, l'ANPE surveille.</p><p class="q">« En janvier, je n'ai plus de place, ni de temps. »</p></div></div>
+  </div>
+  <div class="ins">
+    <div class="reveal"><b>L'eau d'abord</b>L'agriculteur raisonne en mètres cubes et en factures de pompage, avant l'engrais.</div>
+    <div class="reveal"><b>La preuve par le voisin</b>L'adoption passe par une démonstration locale, pas par la publicité.</div>
+    <div class="reveal"><b>Temps et place</b>Pour l'huilerie, le résidu est un problème de logistique plus que d'argent.</div>
+  </div>
+</div></section>
+
+<section class="band" id="probleme"><div class="wrap">
+  <div class="label">Le problème <b>Syrine · 0:30</b></div>
+  <h2>Le bon problème<span>avant la solution</span></h2>
+  <p class="pov reveal">Nos agriculteurs ont besoin d'un meilleur moyen de <mark>nourrir et d'humidifier leur sol</mark> pour <mark>produire plus avec moins d'eau</mark>.</p>
+  <div class="label" style="margin-bottom:10px">Comment pourrions-nous… <small>3 questions retenues sur 6</small></div>
+  <div class="hmw">
+    <div class="reveal"><span class="num">HMW 2 · boucle locale</span>…transformer le « déchet » de l'huilerie voisine en un intrant que l'agriculteur a envie d'acheter ?</div>
+    <div class="reveal"><span class="num">HMW 1 · eau</span>…aider Mohamed à garder plus longtemps l'eau d'irrigation dans la zone racinaire ?</div>
+    <div class="reveal"><span class="num">HMW 3 · confiance</span>…prouver à un agriculteur méfiant qu'un amendement fonctionne avant qu'il ne l'achète ?</div>
+  </div>
+</div></section>
+
+<section class="band alt" id="idees"><div class="wrap grid2">
+  <div class="reveal">
+    <div class="label">Idéation <b>Firas · 0:40</b></div>
+    <h2>De 46 idées<span>à un seul concept</span></h2>
+    <div class="funnel">
+      <div class="fn" style="--d:0"><span class="num">46</span><div style="width:100%">idées brutes · brainwriting 6-3-5 + SCAMPER</div></div>
+      <div class="fn" style="--d:180"><span class="num">12</span><div style="width:46%">après vote à points</div></div>
+      <div class="fn" style="--d:330"><span class="num">1</span><div style="width:24%">TerraOléa</div></div>
+    </div>
+    <table class="ice"><tr><th>Idée</th><th>Score ICE</th><th></th></tr>
+      <tr><td>Service margines</td><td class="n">384</td><td><span class="tagk">retenue</span></td></tr>
+      <tr><td><strong>Biochar-compost</strong></td><td class="n">378</td><td><span class="tagk">cœur de l'offre</span></td></tr>
+      <tr><td>Briquettes</td><td class="n">280</td><td><span class="tagk x">déjà pris (Bioheat)</span></td></tr>
+      <tr><td>Substrat pépinière</td><td class="n">252</td><td><span class="tagk">retenue</span></td></tr>
+    </table>
+  </div>
+  <figure class="fig reveal" style="margin:0"><img src="img/matrix.webp" alt="Matrice effort / impact des 12 idées" width="1230" height="889"><figcaption>Matrice effort / impact : les idées en couleur forment le concept final.</figcaption></figure>
+</div></section>
+
+<section class="band" id="prototype"><div class="wrap">
+  <div class="label">Démo du prototype <b>Ahmed · 1:00</b></div>
+  <h2>Le sac, l'appli,<span>le parcours de Mohamed</span></h2>
+  <div class="grid2" style="margin-top:28px;align-items:start">
+    <figure class="fig reveal" style="margin:0"><img src="img/proto.webp" alt="Maquette du sac TerraOléa de 25 kg et écrans de l'application agriculteur et huilerie" width="1218" height="774"><figcaption>Sac de 25 kg (prototype papier) et écrans de commande et de collecte.</figcaption></figure>
+    <figure class="fig reveal" style="margin:0"><img src="img/storyboard.webp" alt="Storyboard en 6 cases, du tas de grignons chez Samia à la commande de Mohamed" width="1500" height="665"><figcaption>Storyboard : du tas de grignons chez Samia à la commande récurrente de Mohamed.</figcaption></figure>
+  </div>
+  <div class="ins" style="margin-top:26px">
+    <div class="reveal"><b>Essai gratuit</b>1 sac pour une parcelle test, à côté d'une parcelle témoin.</div>
+    <div class="reveal"><b>QR code de lot</b>Chaque sac montre l'analyse de son lot : pH, CE, carbone, humidité.</div>
+    <div class="reveal"><b>Commande WhatsApp</b>Dose conseillée par culture, livraison à la ferme, paiement en 2 fois.</div>
+  </div>
+</div></section>
+
+<section class="band alt" id="procede"><div class="wrap grid2 g64">
+  <figure class="fig reveal" style="margin:0"><img src="img/pfd.webp" alt="Schéma de procédé : séchage, pyrolyse, broyage, co-compostage, criblage, chambre de combustion" width="1500" height="961"><figcaption>Schéma de procédé avec boucle de récupération d'énergie.</figcaption></figure>
+  <div class="reveal">
+    <div class="label">Le procédé <b>Ines · 0:40</b></div>
+    <h2>Une unité<span>autotherme</span></h2>
+    <p style="margin-top:18px">Pyrolyse lente à 450–550 °C, puis co-compostage avec grignons frais, fumier et <strong>margines</strong>. Le syngaz brûlé sèche les grignons qui entrent.</p>
+    <div class="ebar"><span>Disponible</span><div class="etrack"><i style="width:95.4%;background:var(--olive)">chaleur récupérée · 5 724 GJ/an</i></div></div>
+    <div class="ebar"><span>Besoins</span><div class="etrack b"><i style="width:38.7%;background:var(--ochre)">séchage 2 320</i><i style="width:15%;background:var(--terra)" title="pyrolyse 900">900</i><i style="width:41.7%;background:repeating-linear-gradient(135deg,var(--olive2) 0 8px,var(--pale) 8px 16px);color:var(--ink)">surplus 2 504</i></div></div>
+    <p style="margin-top:20px"><span class="num big">≈ 40 %</span><br>de marge thermique : aucun combustible fossile pour sécher (année 3, 1 800 t/an).</p>
+  </div>
+</div></section>
+
+<section class="band" id="usp"><div class="wrap grid2">
+  <div class="reveal">
+    <div class="label">Concurrence &amp; USP <b>Hedil · 0:30</b></div>
+    <h2>Local, analysé,<span>sol-eau-carbone</span></h2>
+    <div class="bench" style="margin-top:22px">
+      <div><b>Engrais chimiques</b><span>Prix volatil, ruptures, n'améliorent pas le sol</span></div>
+      <div><b>Fumier brut du souk</b><span>Adventices, pathogènes, qualité variable</span></div>
+      <div><b>Compost classique</b><span>Se minéralise vite, rarement certifié</span></div>
+      <div><b>Biochar importé</b><span>Très cher, empreinte transport</span></div>
+      <div><b>Bioheat (briquettes)</b><span>Le carbone est brûlé, pas rendu au sol</span></div>
+    </div>
+    <div class="usp">Un concurrent peut acheter un pyrolyseur, pas <b>nos contrats avec les huileries</b>, <b>nos essais dans les sols du Centre</b> et <b>notre réseau de fermes témoins</b>.</div>
+  </div>
+  <figure class="fig reveal" style="margin:0"><img src="img/position.webp" alt="Carte de positionnement : TerraOléa en haut à gauche, bénéfice durable élevé et coût modéré" width="1308" height="568"><figcaption>Positionnement : fort bénéfice durable, coût intermédiaire.</figcaption></figure>
+</div></section>
+
+<section class="band alt" id="valeur"><div class="wrap grid2">
+  <div class="reveal">
+    <div class="label">Proposition de valeur <b>Rayhane · 0:40</b></div>
+    <h2>Notre promesse</h2>
+    <p class="bigq">« Le sol qui garde l'eau, fait avec les olives de chez vous. »</p>
+    <figure class="fig" style="margin:0"><img src="img/vpc.webp" alt="Value Proposition Canvas : Value Map de TerraOléa et Customer Profile de Mohamed" width="1500" height="803"></figure>
+  </div>
+  <div class="reveal">
+    <h3>Chaque douleur a sa réponse</h3>
+    <div class="fit">
+      <div><span>Eau rare, pompage cher</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Biochar poreux : l'eau reste dans la zone des racines</span></div>
+      <div><span>Qualité inconnue</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Analyse de chaque lot + QR code</span></div>
+      <div><span>Peur de payer pour rien</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Essai gratuit + paiement en 2 fois</span></div>
+      <div><span>Engrais chers</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Nutriments K, Ca, N et engrais mieux retenus (complément)</span></div>
+      <div><span>Un sol à transmettre</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>Carbone stable dans le sol pour des décennies</span></div>
+    </div>
+    <p style="margin-top:18px;font-size:15px;color:var(--muted)">Pour l'huilerie : enlèvement planifié, attestation de traitement, argument vert pour l'export.</p>
+  </div>
+</div></section>
+
+<section class="band" id="modele"><div class="wrap grid2">
+  <div class="reveal">
+    <div class="label">Business model <b>Oumaima · 0:50</b></div>
+    <h2>Rentable en exploitation<span>dès l'an 2</span></h2>
+    <div class="kpis">
+      <div><span class="num">420 TND/t</span><small>vrac · 19 TND le sac de 25 kg</small></div>
+      <div><span class="num">66 %</span><small>marge sur coût variable (347 TND/t)</small></div>
+      <div><span class="num">1,25 MTND</span><small>investissement de l'unité pilote</small></div>
+      <div><span class="num">≈ 1 148 t/an</span><small>point mort, atteint en 2028-2029</small></div>
+    </div>
+    <p style="font-size:15px">Revenus : TerraOléa, biochar pur pour pépinières, service margines (15 TND/m³), crédits carbone en option à partir de l'an 4.</p>
+  </div>
+  <div class="reveal">
+    <h3>Chiffre d'affaires et charges, en kTND</h3>
+    <div class="chart" id="chart"></div><div class="xl" id="xl"></div>
+    <div class="key"><span><i style="background:var(--olive)"></i>Chiffre d'affaires</span><span><i style="background:var(--ochre)"></i>Charges d'exploitation</span><span>Au-dessus : EBE</span></div>
+    <p class="src" style="margin-top:10px">Hypothèses d'équipe, à valider par devis et interviews. Investissement remboursé vers 2031 (≈ 5 ans).</p>
+  </div>
+</div></section>
+
+<section class="band alt" id="faisabilite"><div class="wrap grid2">
+  <div class="reveal">
+    <div class="label">Faisabilité <b>Nermine · 0:30</b></div>
+    <h2>Faisable<span>sous conditions</span></h2>
+    <div class="verdict"><span class="num" data-n="6.6" data-dec="1">6,6<small> / 10</small></span><p style="margin:0;max-width:24ch">Score moyen sur 8 dimensions, seuil de viabilité fixé à 6.</p></div>
+    <div class="pm">
+      <div class="card"><h3><i>✓</i>Très solide</h3><p>Environnement (9), social et territorial (8), technique et commercial (7).</p></div>
+      <div class="card"><h3><i>!</i>À sécuriser</h3><p>Financement et réglementation (5) : des risques administratifs, pas techniques.</p></div>
+    </div>
+  </div>
+  <div class="reveal"><svg class="radar" id="radar" viewBox="0 0 520 500" role="img" aria-label="Roue de faisabilité : technique 7, économique 6, commerciale 7, organisationnelle 6, environnementale 9, juridique 5, sociale 8, financière 5"></svg><p style="text-align:center;font-size:13.5px;color:var(--muted);margin:10px auto 0">Pointillé rouge : seuil de viabilité (6)</p></div>
+</div></section>
+
+<section class="band" id="impact"><div class="wrap grid2" style="align-items:start">
+  <div class="reveal">
+    <div class="label">Impact &amp; risques <b>Siwar · 0:40</b></div>
+    <h2>Bon pour le climat,<span>risques maîtrisés</span></h2>
+    <p style="margin-top:16px">Bilan carbone par tonne de grignons humides, en kg CO₂-éq :</p>
+    <div class="wf" id="wf"></div>
+    <p class="src" style="margin-top:12px">ACV de screening (ISO 14040/44), climat seulement ; données de la littérature.</p>
+  </div>
+  <div class="reveal">
+    <h3 style="margin-top:6px">Les 3 risques majeurs</h3>
+    <div class="risk"><span class="sc">16</span><div><h3>Approvisionnement irrégulier</h3><p>Petite récolte 2026/27 → contrats pluriannuels, stock tampon de grignons séchés.</p></div></div>
+    <div class="risk"><span class="sc">15</span><div><h3>Adoption lente</h3><p>Essais gratuits, ambassadeurs, vente via les coopératives, résultats chiffrés.</p></div></div>
+    <div class="risk"><span class="sc m">12</span><div><h3>Financement difficile</h3><p>Démarrage progressif, subventions, concours, partenariat avec une huilerie.</p></div></div>
+    <p style="font-size:13.5px;color:var(--muted);margin-top:10px">Score = probabilité × impact, sur 25.</p>
+  </div>
+</div></section>
+
+<section class="band alt" id="mvp"><div class="wrap">
+  <div class="label">MVP &amp; appel à l'action <b>Yassmine · 0:30</b></div>
+  <h2>Tester avant d'investir</h2>
+  <div class="mvp reveal">
+    <div><span class="num" data-n="10">10</span><small>fermes témoins, Sidi Bouzid et Sfax</small></div>
+    <div><span class="num">1</span><small>saison complète</small></div>
+    <div><span class="num" data-n="15000">15 000</span><small>TND de budget (four, analyses, sacs)</small></div>
+  </div>
+  <div class="tl">
+    <div class="step" style="--d:0"><span class="num">0-3 mois</span><i></i><small>20 interviews, 8 huileries, essais labo</small></div>
+    <div class="step" style="--d:200"><span class="num">3-6 mois</span><i></i><small>3 huileries + 1 coopérative engagées</small></div>
+    <div class="step" style="--d:360"><span class="num">3-11 mois</span><i></i><small>MVP : ≥ 6 fermes sur 10 prêtes à acheter</small></div>
+    <div class="step" style="--d:480"><span class="num">6-12 mois</span><i></i><small>Financement bouclé, dossiers déposés</small></div>
+    <div class="step" style="--d:570"><span class="num">10-15 mois</span><i></i><small>Unité pilote, 300 t vendues</small></div>
+  </div>
+  <div class="ask reveal"><p>Prouver la valeur à petite échelle, avant d'acheter le pyrolyseur.</p><span>Finançable par un concours ou une bourse d'innovation</span></div>
+</div></section>
+
+<section class="band night" id="merci"><div class="grains" id="grains"></div><div class="wrap" style="position:relative">
+  <h2>Merci !<span>Vos questions</span></h2>
+  <div class="team" id="team"></div>
+  <p class="src" style="color:#a7ad98;max-width:none;margin-top:30px">Sources principales : Trésor public FR · Reuters / Arab News (2025-2026) · Wikifarmer / ONAGRI · AFP (Bioheat, 2025) · Sustainability (MDPI, 2024) · Frontiers in Env. Science (2026) · Cours de Dr. Naouel Abdelmoula, INSAT 2026</p>
+</div></section>
+<footer class="band" style="padding-block:28px"><div class="wrap"><div style="display:flex;gap:10px"><img src="img/insat.webp" alt="INSAT"><img src="img/ucar.webp" alt="Université de Carthage"></div><span>OLÉA'CHAR · Groupe X · encadrante : Dr. Naouel Abdelmoula · INSAT 2026-2027</span></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
+<script>
+{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+
+// hero scene: olive grove above, pomace -> kiln -> biochar, soil profile below holding water
+const sc=document.getElementById('scene');
+const tree=(x,y,s,o=1)=>{let c='';for(let k=0;k<7;k++){const a=k/7*Math.PI*2,r=26*s;c+=`<ellipse cx="${x+Math.cos(a)*r*.9}" cy="${y-62*s+Math.sin(a)*r*.55}" rx="${30*s}" ry="${20*s}" fill="${k%2?'#7d8f4a':'#6a7d3c'}"/>`}
+  return `<g class="sway" opacity="${o}" style="animation-delay:${-rnd()*6}s"><path d="M${x-5*s},${y} C${x-2*s},${y-30*s} ${x-10*s},${y-44*s} ${x-2*s},${y-60*s} L${x+6*s},${y-58*s} C${x+2*s},${y-42*s} ${x+8*s},${y-28*s} ${x+6*s},${y}Z" fill="#6b5640"/>${c}<ellipse cx="${x}" cy="${y-70*s}" rx="${34*s}" ry="${18*s}" fill="#8a9c56"/></g>`};
+let grove='';
+for(let i=0;i<14;i++){const x=40+i*118+rnd()*30;grove+=tree(x,262+rnd()*8,.55,.55)}
+for(let i=0;i<5;i++){const x=760+i*190+rnd()*40;grove+=tree(x,330,1.05+rnd()*.2)}
+// biochar grains in topsoil
+let grains='';for(let i=0;i<120;i++){const x=rnd()*1600,y=352+rnd()*120,r=3+rnd()*5;
+  grains+=`<path d="M${x},${y-r} l${r*.9},${r*.5} l${-r*.2},${r} l${-r*1.1},${-r*.3}Z" fill="#1d2016" opacity="${.65+rnd()*.35}" style="transform-box:fill-box;transform-origin:center${reduce?'':`;animation:pop .6s ${1+rnd()*1.6}s both`}"/>`}
+// water drops: fall from drip line, slow down and stay in the biochar layer
+let drops='';for(let i=0;i<16;i++){const x=780+i*52+rnd()*20,y1=372+rnd()*70,b=rnd()*5;
+  drops+=`<path d="M0,-9 C4,-3 6,1 6,4 A6,6 0 0 1 -6,4 C-6,1 -4,-3 0,-9Z" fill="#4f86ab" opacity="0"><animateMotion dur="5s" begin="${b}s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.45;1" calcMode="spline" keySplines=".3 0 .2 1;0 0 1 1" path="M${x},334 L${x},${y1}"/><animate attributeName="opacity" values="0;.95;.95;0" keyTimes="0;.08;.85;1" dur="5s" begin="${b}s" repeatCount="indefinite"/></path>`}
+// olives falling into the pomace pile
+let olives='';for(let i=0;i<4;i++){const x=150+i*42;olives+=`<ellipse rx="7" ry="9" fill="#3d4a22" opacity="0"><animateMotion dur="3.2s" begin="${i*.8}s" repeatCount="indefinite" path="M${x},150 Q${x+20},200 ${x+40},300"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="3.2s" begin="${i*.8}s" repeatCount="indefinite"/></ellipse>`}
+// CO2 sinking into the soil
+let co2='';for(let i=0;i<3;i++){const x=1200+i*120;co2+=`<text font-family="Instrument Sans,sans-serif" font-weight="700" font-size="20" fill="#4b5e2a" opacity="0">CO₂<animateMotion dur="7s" begin="${i*2.3}s" repeatCount="indefinite" path="M${x},90 C${x-30},200 ${x+20},320 ${x},420"/><animate attributeName="opacity" values="0;.8;.8;0" keyTimes="0;.15;.75;1" dur="7s" begin="${i*2.3}s" repeatCount="indefinite"/></text>`}
+sc.innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f2e7"/><stop offset="1" stop-color="#e9ecd6"/></linearGradient><linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b6a48"/><stop offset=".45" stop-color="#6e5238"/><stop offset="1" stop-color="#4c3828"/></linearGradient></defs>
+<rect width="1600" height="560" fill="url(#sky)"/>
+<circle cx="1360" cy="110" r="58" fill="#f0d79a" opacity=".8"/>
+<path d="M0,268 C220,236 420,258 640,244 C900,228 1150,252 1400,238 C1500,232 1560,240 1600,236 L1600,340 L0,340Z" fill="#c9cf9f" opacity=".7"/>
+${grove}
+<rect y="330" width="1600" height="230" fill="url(#soil)"/>
+<path d="M0,330 C200,322 400,336 600,328 C800,320 1000,334 1200,326 C1400,320 1500,330 1600,326 L1600,346 L0,346Z" fill="#a3b36b"/>
+${grains}
+<path d="M760,334 L1600,334" stroke="#2c4a5e" stroke-width="3" stroke-dasharray="1 51" stroke-linecap="round" opacity=".7"/>
+<g transform="translate(110,0)"><path d="M0,330 C30,268 150,262 190,330Z" fill="#7a5a3a"/><path d="M40,316 C70,290 120,288 150,316" stroke="#5c4229" stroke-width="3" fill="none" opacity=".5"/></g>
+<g transform="translate(420,0)"><path d="M0,330 L10,232 L120,232 L130,330Z" fill="#3a3a33"/><rect x="40" y="170" width="18" height="64" fill="#3a3a33"/><rect x="24" y="262" width="82" height="40" rx="6" fill="#1d2016"/>
+<g class="flame"><path d="M48,300 C40,282 56,274 54,262 C66,272 78,282 70,300Z" fill="#c98a2e"/><path d="M56,300 C52,290 60,284 60,278 C66,286 70,292 66,300Z" fill="#f0d79a"/></g>
+<circle cx="49" cy="150" r="10" fill="#9a9a90" opacity=".35"><animate attributeName="cy" values="160;90" dur="4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".4;0" dur="4s" repeatCount="indefinite"/></circle></g>
+<path class="flow" d="M300,300 C350,262 380,262 420,280" stroke="#4b5e2a" stroke-width="5" fill="none" stroke-linecap="round"/>
+<path class="flow" d="M560,300 C620,330 680,360 760,380" stroke="#1d2016" stroke-width="5" fill="none" stroke-linecap="round"/>
+<g font-family="Instrument Sans,sans-serif" font-size="17" font-weight="600" fill="#23281a"><text x="190" y="380" text-anchor="middle" fill="#f6f2e7">grignons</text><text x="485" y="380" text-anchor="middle" fill="#f6f2e7">pyrolyse</text><text x="1180" y="535" text-anchor="middle" fill="#f6f2e7">le biochar garde l'eau et le carbone</text></g>
+${reduce?'':olives+drops+co2}`;
+
+// funnel/radar/chart data
+const yrs=[['2027',179,328,-149],['2028',537,496,42],['2029',963,691,272],['2030',1463,798,665],['2031',1740,900,840]];
+document.getElementById('chart').innerHTML=yrs.map((y,k)=>`<div class="yr"><b class="${y[3]<0?'neg':''}">${y[3]>0?'+':'−'}${Math.abs(y[3])}</b><i class="ca" style="height:${y[1]/1800*100}%;--d:${[0,120,220,300,360][k]}"></i><i class="ch" style="height:${y[2]/1800*100}%;--d:${[60,180,280,350,400][k]}"></i></div>`).join('');
+document.getElementById('xl').innerHTML=yrs.map(y=>`<span>${y[0]}</span>`).join('');
+// radar: 8 dimensions, threshold 6
+const dims=[['Technique',7],['Économique',6],['Commerciale',7],['Organisationnelle',6],['Environnementale',9],['Juridique',5],['Sociale',8],['Financière',5]];
+const cx=260,cy=250,R=170,pt=(i,v)=>{const a=-Math.PI/2+i*Math.PI*2/dims.length;return[cx+Math.cos(a)*R*v/10,cy+Math.sin(a)*R*v/10]};
+let rs='';[2,4,6,8,10].forEach(l=>{rs+=`<polygon points="${dims.map((_,i)=>pt(i,l).join(',')).join(' ')}" fill="${l===10?'#fffdf8':'none'}" stroke="${l===6?'#b5532f':'#ddd6c3'}" stroke-width="${l===6?2:1}" ${l===6?'stroke-dasharray="6 6"':''}/>`});
+dims.forEach((d,i)=>{const[x,y]=pt(i,10);rs+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#ddd6c3"/>`;const[lx,ly]=pt(i,11.9);const anc=Math.abs(lx-cx)<5?'middle':lx<cx?'end':'start';rs+=`<text x="${lx}" y="${ly+4}" text-anchor="${anc}">${d[0]}</text>`});
+rs+=`<g class="shape"><polygon points="${dims.map((d,i)=>pt(i,d[1]).join(',')).join(' ')}" fill="rgba(75,94,42,.22)" stroke="#4b5e2a" stroke-width="3" stroke-linejoin="round"/>${dims.map((d,i)=>{const[x,y]=pt(i,d[1]);const[tx,ty]=pt(i,d[1]+1.1);return`<circle cx="${x}" cy="${y}" r="6" fill="${d[1]<6?'#b5532f':'#4b5e2a'}"/><text class="v ${d[1]<6?'low':''}" x="${tx}" y="${ty+5}" text-anchor="middle">${d[1]}</text>`}).join('')}</g>`;
+document.getElementById('radar').innerHTML=rs;
+// carbon waterfall
+const wf=[['Transport',12],['Électricité',27],['Compostage',40],['Séquestration',-195],['Engrais évités',-30],['Total OLÉA\'CHAR',-146,'tot'],['Référence actuelle',125,'ref']];
+document.getElementById('wf').innerHTML=wf.map((w,k)=>`<div class="wr ${w[2]||''}"><span>${w[0]}</span><span class="t"><i class="${w[1]>0?'p':'m'}" style="width:${Math.abs(w[1])/200*(w[1]>0?40:60)}%;--d:${Math.round(500*Math.sqrt(k/6))}"></i></span><b>${w[1]>0?'+':'−'}${Math.abs(w[1])}</b></div>`).join('');
+// team + grains
+const team=[['Ines Bouzguenda','coordination, procédé'],['Zahra Omar','personas, empathie'],['Syrine Athimni','POV, HMW, parcours'],['Firas Arfaoui','idéation, priorisation'],['Hedil Toujeni','benchmark, SWOT'],['Nermine Moumen','faisabilité, cohérence'],['Oumaima Ben Saad','BMC, finances'],['Rayhane Sahli','VPC, USP'],['Siwar Labidi','KPIs, risques, ACV'],['Yassmine Ben Hammouda','MVP, pitch'],['Ahmed Heni','prototypes, tests']];
+document.getElementById('team').innerHTML=team.map(t=>`<div class="reveal"><b>${t[0]}</b><span>${t[1]}</span></div>`).join('');
+document.getElementById('grains').innerHTML=Array.from({length:46},()=>{const s=4+rnd()*12;return`<i style="left:${rnd()*100}%;top:${rnd()*100}%;width:${s}px;height:${s*.8}px;animation-delay:${-rnd()*9}s;opacity:${.4+rnd()*.6}"></i>`}).join('');
+
+// counters
+const count=el=>{const n=+el.dataset.n,dec=+(el.dataset.dec||0),pre=el.dataset.pre||'',tail=el.querySelector('em,small'),unit=tail?tail.outerHTML:'',t0=performance.now();
+  const tick=t=>{const p=Math.min(1,Math.max(0,t-t0-250)/1300),e=1-Math.pow(1-p,3);el.innerHTML=pre+(n*e).toLocaleString('fr-FR',{minimumFractionDigits:dec,maximumFractionDigits:dec})+unit;if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)};
+
+// cast roles: lead (title), support (blocks, shrinking gaps), carry (figures), deco (labels, sources)
+const slides=[...document.querySelectorAll('section.band')];
+slides.forEach(sec=>{
+  const set=(el,m,d)=>{if(el&&!el.dataset.m){el.dataset.m=m;el.style.setProperty('--d',d)}};
+  set(sec.querySelector('h1,h2'),'lead',0);
+  sec.querySelectorAll('.label,.meta').forEach(el=>set(el,'deco',0));
+  let i=0;sec.querySelectorAll('.reveal,.lead,.credits').forEach(el=>{if(el.classList.contains('fig'))set(el,'carry',120);else set(el,'sup',Math.round(420*(1-Math.pow(.72,++i))))});
+  sec.querySelectorAll('.src').forEach(el=>set(el,'deco',350));
+});
+const played=new Set();
+const play=sec=>{if(played.has(sec))return;played.add(sec);sec.classList.add('in','play');if(!reduce)sec.querySelectorAll('[data-n]').forEach(count)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)play(e.target)}),{threshold:.3});
+if(!reduce){document.documentElement.classList.add('armed');slides.forEach(s=>io.observe(s))}else slides.forEach(s=>s.classList.add('in','play'));
+
+// progress + active nav
+const bar=document.querySelector('#course i'),dot=document.querySelector('#course b');
+const links=[...document.querySelectorAll('#nav a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const onScroll=()=>{const h=document.documentElement,p=h.scrollTop/Math.max(1,h.scrollHeight-h.clientHeight);
+  bar.style.width=p*100+'%';dot.style.left=p*100+'%';
+  let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<160)cur=i});
+  links.forEach((a,i)=>a.classList.toggle('on',i===cur))};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+// full screen = presentation mode: one slide per screen, auto-fit, keyboard steps
+const root=document.documentElement,hdr=document.querySelector('header'),hero=document.getElementById('top');
+const isPres=()=>root.classList.contains('present');
+const size=()=>{root.style.setProperty('--hh',(isPres()?0:hdr.offsetHeight)+'px');root.style.setProperty('--heroh',hero.offsetHeight+'px')};
+const fit=()=>{document.querySelectorAll('section.band:not(.hero)').forEach(s=>{
+  const kids=[...s.children].filter(c=>!c.classList.contains('grains'));kids.forEach(c=>c.style.zoom='');if(!isPres())return;
+  const cs=getComputedStyle(s),avail=s.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+  const need=kids.reduce((a,c)=>a+c.offsetHeight,0),k=Math.min(1,avail/need);
+  if(k<1)kids.forEach(c=>c.style.zoom=(k*.98).toFixed(3))})};
+const stops=[hero,...document.querySelectorAll('section.band:not(.hero)')];
+const tops=()=>stops.map(s=>s.offsetTop-(isPres()?0:hdr.offsetHeight));
+const curIdx=()=>{const ys=tops();let i=0;ys.forEach((y,k)=>{if(y<=scrollY+innerHeight*.4)i=k});return i};
+const ctr=document.getElementById('counter');
+const showCtr=()=>{ctr.textContent=(curIdx()+1)+' / '+stops.length};
+const go=i=>{const ys=tops();i=Math.max(0,Math.min(stops.length-1,i));scrollTo({top:ys[i],behavior:reduce?'auto':'smooth'})};
+const setPres=on=>{if(on===isPres())return;const i=curIdx();const qp=document.getElementById('qrp');if(qp)qp.hidden=true;root.classList.toggle('present',on);size();fit();
+  if(on&&!reduce){played.clear();slides.forEach(s=>{s.classList.remove('in','play');io.unobserve(s)});slides.forEach(s=>io.observe(s))}
+  scrollTo({top:tops()[i],behavior:'auto'});showCtr()};
+window.__setPres=setPres;
+const szo=new ResizeObserver(()=>{size();fit()});szo.observe(hdr);szo.observe(hero);size();
+addEventListener('scroll',showCtr,{passive:true});
+const fsb=document.getElementById('fs'),fsl=fsb.querySelector('span');
+fsb.addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await root.requestFullscreen()}catch(e){setPres(!isPres())}});
+document.addEventListener('fullscreenchange',()=>{fsl.textContent=document.fullscreenElement?'Quitter':'Plein écran';setPres(!!document.fullscreenElement)});
+let f11=false;addEventListener('resize',()=>{const now=!document.fullscreenElement&&innerHeight>=screen.height-1&&innerWidth>=screen.width-1;if(now!==f11){f11=now;setPres(now)}size();fit()});
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select,[contenteditable]')||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.target.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;
+  if(e.key==='p'||e.key==='P'){setPres(!isPres());return}
+  const pres=isPres(),nx=['ArrowDown','PageDown',' ','ArrowRight'],pv=['ArrowUp','PageUp','ArrowLeft'];
+  const d=nx.includes(e.key)?1:pv.includes(e.key)?-1:0;
+  if(!d){if(pres&&e.key==='Home'){e.preventDefault();go(0)}else if(pres&&e.key==='End'){e.preventDefault();go(stops.length-1)}return}
+  if(!pres&&!['ArrowDown','ArrowUp'].includes(e.key))return;
+  e.preventDefault();go(curIdx()+d)});
+// phone remote: QR opens notes.html#<peer id>; phone and screen stay in sync over WebRTC
+const qrb=document.getElementById('qrb'),qrp=document.getElementById('qrp'),qrst=document.getElementById('qrst');
+let pid='';try{pid=sessionStorage.getItem('oleaPeer')||''}catch(e){}
+if(!pid){pid='olea-char-'+Math.random().toString(36).slice(2,10);try{sessionStorage.setItem('oleaPeer',pid)}catch(e){}}
+const notesURL='https://heniahmedbrahim.github.io/olea-char/notes.html#'+pid;
+const ql=document.getElementById('qrlink');ql.href=notesURL;ql.textContent=notesURL.replace('https://','');
+try{const q=qrcode(0,'M');q.addData(notesURL);q.make();document.getElementById('qrcode').innerHTML=q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){document.getElementById('qrcode').hidden=true}
+const openQR=on=>{qrp.hidden=!on;qrb.setAttribute('aria-expanded',on)};
+qrb.addEventListener('click',e=>{e.stopPropagation();openQR(qrp.hidden)});
+document.addEventListener('click',e=>{if(!qrp.hidden&&!qrp.contains(e.target))openQR(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')openQR(false)});
+let conns=[],lastSent=-1;
+const linked=()=>{const n=conns.length;qrb.classList.toggle('on',n>0);qrst.classList.toggle('on',n>0);
+  qrst.textContent=n?'Téléphone relié : il suit les diapos et peut les changer.':"Scannez avec l'appareil photo : le texte de chaque diapo s'affiche, et le téléphone peut changer de diapo."};
+const host=()=>{if(!window.Peer)return;let peer;try{peer=new Peer(pid)}catch(e){return}
+  peer.on('connection',c=>{c.on('open',()=>{conns.push(c);linked();c.send({slide:curIdx()})});
+    c.on('data',d=>{if(d&&Number.isInteger(d.go))go(d.go)});
+    c.on('close',()=>{conns=conns.filter(x=>x!==c);linked()})});
+  peer.on('disconnected',()=>{try{peer.reconnect()}catch(e){}});
+  peer.on('error',()=>{});
+};
+host();
+addEventListener('scroll',()=>{const i=curIdx();if(i!==lastSent){lastSent=i;conns.forEach(c=>{if(c.open)c.send({slide:i})})}},{passive:true});
+}
+</script>
+</body>
+</html>

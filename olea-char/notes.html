@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Notes · OLÉA'CHAR</title>
+<link rel="icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#15180f;--card:#262b1c;--line:#3a4129;--ink:#f3f1e8;--muted:#a3a890;--sun:#e2a646;color-scheme:dark}
+#who{color:var(--ink);font-weight:600;margin-left:12px}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:28px/1.42 "Instrument Sans",system-ui,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+main{padding:calc(env(safe-area-inset-top,0px) + 14px) max(18px,env(safe-area-inset-right,0px)) 130px max(18px,env(safe-area-inset-left,0px));max-width:820px;margin:0 auto}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar i{width:8px;height:8px;border-radius:50%;background:#55657a;display:inline-block;margin-right:8px;vertical-align:middle}
+.bar.on i{background:#3ddc84}
+#edit{min-width:44px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:20px}
+#edit.on{background:var(--sun);color:#111;border-color:var(--sun)}
+.say p{margin:0 0 .75em;font-size:clamp(24px,7.2vw,34px);line-height:1.42}
+.say b{color:var(--sun);font-weight:700}
+#undo{display:block;margin-top:8px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 16px "Instrument Sans",sans-serif}
+[contenteditable=true]{outline:2px dashed var(--sun);outline-offset:8px;border-radius:6px;caret-color:var(--sun)}
+footer{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px max(18px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 14px) max(18px,env(safe-area-inset-left,0px));background:linear-gradient(transparent,var(--bg) 28%)}
+footer button{min-height:68px;border-radius:18px;border:0;font:700 22px "Instrument Sans",sans-serif;background:var(--card);color:var(--ink)}
+footer button.next{background:var(--sun);color:#111}
+footer button:disabled{opacity:.3}
+footer button:active{transform:scale(.97)}
+.anim{animation:in .3s cubic-bezier(.16,1,.3,1)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.anim{animation:none}}
+</style>
+</head>
+<body>
+<main><div class="bar" id="bar"><span><i></i><span id="pos">1 / 14</span><span id="who"></span></span><button type="button" id="edit" aria-label="Modifier le texte" aria-pressed="false">✎</button></div><div id="view"></div></main>
+<footer><button type="button" id="prev">← Précédent</button><button type="button" id="next" class="next">Suivant →</button></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
+<script>
+{
+// Pitch for each slide (French). Speaker and timing follow the report's 8-minute plan (partie 16).
+const S=[
+ {t:"OLÉA'CHAR",w:"Ines",d:"0:20",p:[
+  "Bonjour à toutes et à tous. Nous sommes le <b>Groupe X</b>, onze étudiants de l'INSAT.",
+  "Notre projet s'appelle <b>OLÉA'CHAR : du grignon d'olive au sol vivant</b>.",
+  "En huit minutes, chacun de nous va vous présenter la partie dont il est responsable."]},
+ {t:"Accroche & contexte",w:"Ines",d:"0:45",p:[
+  "La Tunisie a produit un record de <b>500 000 tonnes d'huile d'olive</b> cette saison.",
+  "Mais chaque campagne laisse derrière elle environ <b>600 000 tonnes de grignons</b>, la fitoura, plus les margines.",
+  "Aujourd'hui, ces résidus sont brûlés, épandus sans contrôle ou stockés dans des bassins saturés.",
+  "Notre idée : <b>rendre ce résidu au sol</b>. Nous le transformons en TerraOléa, un amendement biochar-compost qui aide l'agriculteur à garder l'eau dans son sol.",
+  "Et chaque tonne traitée évite environ <b>146 kg de CO₂</b>. Le résidu de l'olivier retourne nourrir le sol de l'olivier."]},
+ {t:"Insights terrain",w:"Zahra",d:"0:45",p:[
+  "Nous sommes partis des personnes, pas de la technologie. Notre projet a deux utilisateurs.",
+  "<b>Mohamed</b>, 48 ans, agriculteur à Sidi Bouzid. Sa nappe baisse, ses engrais coûtent cher, son sol boit mal. Il nous dit : <b>« Montre-moi ma tomate en août, et je t'achète ton produit. »</b>",
+  "<b>Samia</b>, 41 ans, gère une huilerie à Sfax. Pour elle : <b>« En janvier, je n'ai plus de place, ni de temps. »</b>",
+  "Trois insights : <b>l'eau passe avant l'engrais</b>, l'agriculteur croit ce qu'il voit chez son voisin, et pour l'huilerie le résidu est un problème de temps et de place."]},
+ {t:"Le problème",w:"Syrine",d:"0:30",p:[
+  "Nous avons transformé ces observations en un problème clair.",
+  "<b>Nos agriculteurs ont besoin d'un meilleur moyen de nourrir et d'humidifier leur sol, pour produire plus avec moins d'eau.</b>",
+  "Sur six questions « Comment pourrions-nous », nous en avons retenu trois : transformer le déchet de l'huilerie voisine en un intrant désirable, <b>garder l'eau dans la zone des racines</b>, et prouver que ça marche avant l'achat."]},
+ {t:"De 46 idées à 1 concept",w:"Firas",d:"0:40",p:[
+  "Pendant deux heures, à onze, nous avons produit <b>46 idées</b> avec le brainwriting 6-3-5 et SCAMPER.",
+  "Après un vote à points, il en restait <b>12</b>. Nous les avons placées sur une matrice effort-impact et notées avec le score ICE.",
+  "Les briquettes avaient un bon score, mais ce marché est déjà pris par Bioheat.",
+  "Nous avons retenu <b>le biochar-compost</b> comme cœur de l'offre, avec deux services : l'enlèvement des margines et le substrat pour pépinières."]},
+ {t:"Démo du prototype",w:"Ahmed",d:"1:00",p:[
+  "Voici nos prototypes, volontairement rapides et peu coûteux.",
+  "D'abord <b>le sac TerraOléa de 25 kg</b> : fabriqué à Sidi Bouzid, avec un <b>QR code</b> qui montre l'analyse du lot.",
+  "Ensuite <b>l'application</b> : côté agriculteur, Mohamed voit sa dose conseillée et commande un essai ; côté huilerie, Samia planifie la collecte et reçoit son attestation.",
+  "Le storyboard suit le parcours : le tas de grignons chez Samia, la collecte, la pyrolyse, puis <b>Mohamed teste un sac gratuit sur une parcelle</b>, compare avec sa parcelle témoin, et recommande.",
+  "Au test des six chapeaux, une leçon : le mot « biochar » inquiète. Nous parlons plutôt d'<b>un sol qui garde l'eau</b>."]},
+ {t:"Le procédé",w:"Ines",d:"0:40",p:[
+  "Côté procédé : les grignons sont séchés, puis <b>pyrolysés à 450–550 °C</b>, et le biochar est co-composté avec des grignons frais, du fumier et les margines.",
+  "Le syngaz produit pendant la pyrolyse est brûlé, et sa chaleur <b>sèche les grignons qui entrent</b>.",
+  "Notre bilan énergie le montre : <b>5 724 GJ disponibles</b> pour environ 3 200 GJ de besoins. L'unité est <b>autotherme, avec environ 40 % de marge</b>.",
+  "Et les margines ne saturent plus les bassins : elles humidifient le compost."]},
+ {t:"Concurrence & USP",w:"Hedil",d:"0:30",p:[
+  "Face aux engrais chimiques, au fumier du souk, au compost classique et au biochar importé, TerraOléa est <b>local, analysé, et agit sur le sol, l'eau et le carbone</b>, à un prix intermédiaire.",
+  "Notre avantage : un concurrent peut acheter un pyrolyseur, mais pas <b>nos contrats avec les huileries, nos essais dans les sols du Centre et notre réseau de fermes témoins</b>."]},
+ {t:"Proposition de valeur",w:"Rayhane",d:"0:40",p:[
+  "Notre promesse tient en une phrase : <b>« Le sol qui garde l'eau, fait avec les olives de chez vous. »</b>",
+  "Chaque douleur de Mohamed a sa réponse. L'eau rare : le biochar poreux garde l'eau près des racines. La qualité inconnue : <b>une analyse par lot</b>. La peur de payer pour rien : <b>un essai gratuit et un paiement en deux fois</b>.",
+  "Pour l'huilerie : un enlèvement planifié, une attestation de traitement, et un argument vert pour exporter."]},
+ {t:"Business model",w:"Oumaima",d:"0:50",p:[
+  "TerraOléa se vend <b>420 dinars la tonne en vrac</b> et 19 dinars le sac de 25 kg. Notre marge sur coût variable est de <b>66 %</b>.",
+  "D'autres revenus s'ajoutent : le biochar pur pour pépinières, le service margines, et les crédits carbone en option à partir de l'an 4.",
+  "L'unité pilote demande <b>1,25 million de dinars</b>. Le point mort est d'environ 1 150 tonnes par an.",
+  "Résultat : <b>rentable en exploitation dès 2028</b>, et l'investissement remboursé en environ cinq ans.",
+  "Notre hypothèse la plus sensible est le prix de vente : c'est exactement ce que le MVP va mesurer."]},
+ {t:"Faisabilité",w:"Nermine",d:"0:30",p:[
+  "Notre roue de faisabilité note le projet sur huit dimensions. Moyenne : <b>6,6 sur 10</b>, au-dessus du seuil de 6.",
+  "Très solide sur l'environnement, l'impact social et la technique.",
+  "Les points faibles sont <b>le financement et la réglementation</b> : des risques administratifs, pas techniques. Verdict : <b>faisable sous conditions</b>."]},
+ {t:"Impact & risques",w:"Siwar",d:"0:40",p:[
+  "Notre ACV simplifiée donne un bilan de <b>−146 kg de CO₂ par tonne de grignons</b>, contre +125 kg aujourd'hui.",
+  "Le poste clé est <b>le carbone stocké dans le biochar</b> ; le premier émetteur est l'électricité, que le solaire pourrait presque supprimer.",
+  "Trois risques majeurs : un approvisionnement irrégulier, avec une petite récolte prévue en 2026/27 ; une adoption lente ; et le financement. Pour chacun : <b>contrats pluriannuels et stock tampon, essais gratuits et coopératives, démarrage progressif et subventions</b>."]},
+ {t:"MVP & appel à l'action",w:"Yassmine",d:"0:30",p:[
+  "Avant d'acheter un pyrolyseur, nous voulons prouver la valeur.",
+  "Notre MVP : <b>10 fermes, 1 saison, 15 000 dinars</b>. Un petit four artisanal, deux tonnes de TerraOléa, et sur chaque ferme une parcelle test à côté d'une parcelle témoin.",
+  "Notre critère : <b>au moins 6 fermes sur 10 prêtes à acheter au prix cible</b>.",
+  "Ce budget peut venir d'un concours ou d'une bourse d'innovation. <b>Aidez-nous à faire pousser la tomate de Mohamed.</b>"]},
+ {t:"Merci, vos questions",w:"Yassmine",d:"Q&R",p:[
+  "<b>Merci pour votre attention.</b> Nous sommes prêts pour vos questions.",
+  "<b>Pourquoi les huileries donneraient leurs grignons ?</b> Nous leur enlevons aussi les margines, leur vrai problème, avec une attestation.",
+  "<b>Et une mauvaise récolte ?</b> Stock tampon de grignons séchés, contrats pluriannuels, déchets d'élagage et noyaux.",
+  "<b>Le pH des sols calcaires ?</b> C'est pour cela que nous co-compostons et adaptons la dose ; l'essai en pots le vérifiera.",
+  "<b>Votre prix est-il réaliste ?</b> C'est notre hypothèse la plus sensible ; le MVP sert à mesurer le prix acceptable.",
+  "<b>Comment prouver l'économie d'eau ?</b> Sondes d'humidité et relevés de pompage sur des parcelles témoins, pendant une saison."]},
+];
+const $=id=>document.getElementById(id);
+let cur=0,conn=null,editing=false;
+// edits are kept on this phone (localStorage)
+let mine={};try{mine=JSON.parse(localStorage.getItem('oleaNotes')||'{}')||{}}catch(e){mine={}}
+const clean=html=>{const t=document.createElement('template');t.innerHTML=html;
+  const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===1){walk(c);if(!['P','B','STRONG','EM','I','BR','DIV'].includes(c.tagName)){c.replaceWith(...c.childNodes)}else{[...c.attributes].forEach(a=>c.removeAttribute(a.name));if(c.tagName==='DIV'){const q=document.createElement('p');q.append(...c.childNodes);c.replaceWith(q)}}}else if(c.nodeType!==3)c.remove()})};
+  walk(t.content);return t.innerHTML};
+const sayHTML=i=>mine[i]&&mine[i].p!=null?clean(mine[i].p):S[i].p.map(x=>`<p>${x}</p>`).join('');
+const persist=()=>{try{localStorage.setItem('oleaNotes',JSON.stringify(mine))}catch(e){}};
+const save=()=>{const n=$('say');if(n){mine[cur]={p:clean(n.innerHTML)};persist()}};
+const show=(i,fromScreen)=>{
+  if(editing){save();editing=false}
+  cur=Math.max(0,Math.min(S.length-1,i));
+  $('view').innerHTML=`<div class="anim"><div class="say" id="say">${sayHTML(cur)}</div></div>`;
+  $('pos').textContent=(cur+1)+' / '+S.length;$('who').textContent=S[cur].w+' · '+S[cur].d;
+  $('edit').classList.remove('on');$('edit').setAttribute('aria-pressed','false');
+  $('prev').disabled=cur===0;$('next').disabled=cur===S.length-1;
+  scrollTo(0,0);
+  if(!fromScreen&&conn&&conn.open)conn.send({go:cur});
+};
+$('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);
+let saveT=null;
+$('view').addEventListener('input',()=>{clearTimeout(saveT);saveT=setTimeout(save,400)});
+$('edit').onclick=()=>{
+  if(editing){save();editing=false;show(cur,true);return}
+  editing=true;$('edit').classList.add('on');$('edit').setAttribute('aria-pressed','true');
+  const n=$('say');n.contentEditable='true';n.focus();
+  if(mine[cur]){const u=document.createElement('button');u.type='button';u.id='undo';u.textContent="Rétablir l'original";
+    u.onclick=()=>{delete mine[cur];persist();editing=false;show(cur,true)};n.after(u)}
+};
+show(0,true);
+
+// live link to the presentation screen (peer id in the URL hash): follows the screen, buttons move it
+const id=location.hash.slice(1).replace(/[^\w-]/g,'');
+if(id&&window.Peer){
+  const connect=()=>{
+    const peer=new Peer();
+    peer.on('open',()=>{conn=peer.connect(id,{reliable:true});
+      conn.on('open',()=>$('bar').classList.add('on'));
+      conn.on('data',d=>{if(d&&typeof d.slide==='number'&&d.slide!==cur&&!editing)show(d.slide,true)});
+      conn.on('close',()=>{$('bar').classList.remove('on');setTimeout(()=>{peer.destroy();connect()},3000)})});
+    peer.on('error',()=>{$('bar').classList.remove('on');setTimeout(()=>{peer.destroy();connect()},4000)});
+  };
+  connect();
+}
+}
+</script>
+</body>
+</html>
+
